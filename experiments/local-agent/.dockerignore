@@ -1,9 +1,0 @@
-*
-!pyproject.toml
-!uv.lock
-!app.py
-!agent.py
-!rag.py
-!tests/
-!tests/test_demo.py
-!entrypoint.sh
