@@ -48,6 +48,10 @@ Quick start for this profile:
 
 For VS Code, merge `config/chatLanguageModels.provider.qwen38-35b-a3b-distill.json` into the Language Models custom-endpoint configuration and select **Qwen3.8 35B-A3B Distill MLX**.
 
+## Local Agent: offline chatbot with retrieval and tools
+
+[`experiments/local-agent/`](experiments/local-agent/README.md) runs Qwen3.5-4B, local document retrieval, a safe calculator and a Streamlit chat in Docker. Setup downloads models; the two runtime containers then use an isolated internal network. No GPU or API key is required.
+
 ## Repository layout
 
 ```text
