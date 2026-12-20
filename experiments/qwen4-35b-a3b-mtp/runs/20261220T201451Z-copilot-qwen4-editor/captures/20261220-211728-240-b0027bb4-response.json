@@ -1,0 +1,32 @@
+{
+  "path": "/v1/chat/completions",
+  "status_code": 200,
+  "content_type": "text/event-stream; charset=utf-8",
+  "stream": true,
+  "first_visible_s": 5.363194834000751,
+  "first_content_s": 5.5728119170016726,
+  "first_reasoning_s": 5.363195709000138,
+  "first_tool_call_s": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 29297,
+    "completion_tokens": 685,
+    "total_tokens": 29982,
+    "input_tokens": 29297,
+    "output_tokens": 685,
+    "prompt_tokens_details": {
+      "cached_tokens": 27922
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "time_to_first_token": 5.35,
+    "time_to_first_visible_token": 5.35,
+    "total_time": 15.75,
+    "prompt_eval_duration": 5.35,
+    "generation_duration": 10.4,
+    "prompt_tokens_per_second": 257.04,
+    "generation_tokens_per_second": 65.85
+  },
+  "wall_s": 15.765886084001977
+}

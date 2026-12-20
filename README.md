@@ -2,10 +2,11 @@
 
 Run a strong local coding LLM on Apple Silicon and use it from VS Code GitHub Copilot Chat through an OpenAI-compatible endpoint.
 
-This repository documents two local Apple-Silicon paths:
+This repository documents three local Apple-Silicon paths:
 
+- **Qwen4-35B-A3B oQ4e MLX** (`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`) with pinned baseline/MTP profiles, tool tests, and measured VS Code integration
 - **Qwen3.8-27B 4-bit MLX** (`mlx-community/Qwen3.8-27B-4bit`) as the original dense quality baseline
-- **Qwen3.8-35B-A3B-Distill 4-bit MLX** (`nvythong/Qwen3.8-35B-A3B-Distill-mlx-4Bit`) as the current fast sparse-MoE experiment
+- **Qwen3.8-35B-A3B-Distill 4-bit MLX** (`nvythong/Qwen3.8-35B-A3B-Distill-mlx-4Bit`) as the fast sparse-MoE baseline
 - **oMLX** for Apple-Silicon inference, continuous batching, and persistent prefix/KV caching
 - **VS Code Custom Endpoint / Copilot Chat** for the coding UI
 - an optional **inspection proxy** that shows how much context and how many tool schemas Copilot actually sends
@@ -13,6 +14,69 @@ This repository documents two local Apple-Silicon paths:
 The main performance lesson from this setup is simple:
 
 > Local coding-agent performance is not one number. Prompt prefill, token generation, prefix-cache reuse, context length, and concurrency all matter. For Copilot Chat specifically, repeated system/tool prefixes can dominate the experience, so prompt size and cache reuse matter as much as raw decode speed.
+
+## Model performance overview
+
+All measured model/format configurations on the **M4 Pro / 48 GB** machine are
+listed here. Rates are tokens/sec. Dates, runtime versions and workload differ;
+this is an experiment inventory, not a controlled quality or speed ranking.
+
+| Model / format | Runtime / measured | Output rate | ~8K prefill | Actual VS Code measured? | Evidence |
+|---|---|---:|---:|---|---|
+| Qwen3.8-27B Q4_K_M GGUF | llama.cpp, historical | 11.5–12.1 | 119.6 | Not separately retained | [GGUF comparison](docs/benchmarking.md#llamacpp-comparison-from-the-same-machine) |
+| Qwen3.8-27B UD-Q4_K_M GGUF | llama.cpp, historical | 11.6–12.0 | 118.0 | Not separately retained | [GGUF comparison](docs/benchmarking.md#llamacpp-comparison-from-the-same-machine) |
+| Qwen3.8-27B MLX 4-bit | oMLX 0.6.x, Sep 2026 | 14.61 wall TPS¹ | Not measured in that run | Yes | [Raw short-prompt run](llmfit/benchmarks/Qwen3.8-27B-4bit/2026-09-12T144441/omlx-benchmark.json), [editor observations](docs/benchmarking.md#prefix-cache-measurements) |
+| Qwen3.8-35B-A3B-Distill MLX 4-bit | oMLX 0.7.0, Oct 2026 | 83.14 TG at ~8K² | 932.2 | Yes | [Distill report](docs/qwen38-35b-a3b-distill-experiment.md) |
+| **Qwen4-35B-A3B oQ4e, PLE SSD, MTP off** | **oMLX 0.8.7, Dec 2026** | 46.5 TG at ~8K² | 392.7 | MTP profile tested below | [Qwen4 report](docs/qwen4-35b-a3b-experiment.md) |
+| **Qwen4-35B-A3B oQ4e, PLE SSD, MTP on** | **oMLX 0.8.7, Dec 2026** | 66.7 TG at ~8K² | 373.7 | Yes: focused agent; default Agent failed | [Qwen4 report](docs/qwen4-35b-a3b-experiment.md) |
+
+¹ Dense MLX: median of three **79-prompt-token / 256-output-token wall-time**
+samples; this includes prefill. It is not a measured 8K decode rate.
+² MoE rows: median decode rate of two ~8K synthetic code requests, reasoning off.
+Qwen4 uses the same inference harness; its larger checkpoint needs PLE SSD
+mapping on this Mac. Model architecture, OS and runtime differences still apply.
+The GGUF figures are retained historical summaries; full run metadata was not
+preserved. No broad coding-quality ranking is established by these speed tests.
+
+Qwen3-Coder-30B-A3B appears in the [llmfit](llmfit/) and [whichllm](whichllm/)
+fit studies but has **no local performance measurement** in this repository.
+Recommendation scores and predicted speeds are not measured benchmark results.
+
+### VS Code observations across models
+
+These retained observations use different tasks and metrics. The timing column
+states what was measured; **UI task duration, model-call wall time and TTFT are
+not interchangeable**.
+
+| Model / setup | Prompt / tools | Timing metric | Cold result | Warm / follow-up result |
+|---|---|---|---|---|
+| Qwen3.8-27B MLX 4-bit | ~9K / 10 tools | Model-call wall time | ~91 s | ~22 s continued chat; ~28 s new chat |
+| Qwen3.8-35B-A3B-Distill | ~23K / 55 tools | Model TTFT | 31.51 s | 4.99 s with 20,480 cached tokens |
+| Qwen4 MTP, normal Agent | ~27.5K / 27 tools | UI task duration | **Failed:** compaction/reread loop; cancelled at 2m42s | No successful task result |
+| **Qwen4 MTP, Local Qwen4 agent** | **~9.7K / 11 tools** | **UI task duration (rounded)** | **31 s**, correct marker | **8 s** code review; **9 s** new-chat marker |
+
+The Qwen4 editor correction also passed all six fixture checks. See the
+[Qwen4 report](docs/qwen4-35b-a3b-experiment.md#actual-vs-code-results),
+[dense-model observations](docs/benchmarking.md#prefix-cache-measurements), and
+[distill capture](docs/qwen38-35b-a3b-distill-experiment.md). The Qwen4 focused
+agent is included and installable; use it to avoid the observed default-Agent
+context problem on this 32K local profile.
+
+## Qwen4 experiment
+
+The [Qwen4 experiment](docs/qwen4-35b-a3b-experiment.md) adds pinned oQ4e weights,
+32K serving profiles with PLE SSD offload, a native-MTP comparison, scripted
+read/repair correctness tests, and separate actual VS Code captures.
+
+```bash
+./scripts/setup-qwen4.sh
+./scripts/run-qwen4-experiment.sh
+./scripts/install-vscode-model.py --install-agent
+```
+
+Select the **Local Qwen4** agent and **Qwen4 35B-A3B MLX** model in Copilot Chat
+with **Low** thinking effort.
+See the report for results, evidence, and the editor measurement protocol.
 
 ## Fast MoE experiment: Qwen3.8-35B-A3B-Distill
 
@@ -91,10 +155,11 @@ For VS Code, merge `config/chatLanguageModels.provider.qwen38-35b-a3b-distill.js
 - macOS 15 or newer for current oMLX releases
 - Homebrew
 - Python 3
-- about **16 GB** for the dense Qwen3.8-27B profile or **20 GB** for the Qwen3.8-35B-A3B-Distill 4-bit profile, plus cache/log headroom
+- about **16 GB** for the dense Qwen3.8-27B profile or **20 GB** for the Qwen3.8-35B-A3B-Distill 4-bit profile, or **36 GB** for Qwen4 oQ4e, plus cache/log headroom
 - VS Code with the current GitHub Copilot Chat / language-model features
 
-This repository was developed and measured with **oMLX 0.6.3rc2**. oMLX evolves quickly, so newer versions can change CLI flags, model support, and performance.
+The original dense-model setup used **oMLX 0.6.x**, the distill baseline used
+**0.7.0**, and the Qwen4 runs use **0.8.7**. oMLX evolves quickly, so newer versions can change CLI flags, model support, and performance.
 
 ## Supported hardware profile
 

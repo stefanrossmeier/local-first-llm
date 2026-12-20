@@ -1,0 +1,29 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "stream": true,
+  "max_tokens": null,
+  "temperature": null,
+  "message_count": 3,
+  "tool_count": 11,
+  "messages": [
+    {
+      "index": 0,
+      "role": "system",
+      "chars": 26563
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "chars": 698
+    },
+    {
+      "index": 2,
+      "role": "user",
+      "chars": 1565
+    }
+  ],
+  "tools_chars": 12886,
+  "reasoning_effort": "low",
+  "path": "/v1/chat/completions",
+  "workload": "unlabeled-client"
+}

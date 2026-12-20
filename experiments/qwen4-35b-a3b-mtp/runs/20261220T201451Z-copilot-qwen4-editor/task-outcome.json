@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "outcome": "cancelled_compaction_reread_loop",
+  "ui_elapsed_seconds_displayed": 162,
+  "tool_count": 27,
+  "tools_chars": 67889,
+  "first_prompt_tokens": 27497,
+  "first_ttft_s": 83.03
+}

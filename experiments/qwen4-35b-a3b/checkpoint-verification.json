@@ -1,0 +1,105 @@
+{
+  "model": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+  "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+  "verified_utc": "2026-12-20T19:47:31.103178+00:00",
+  "wall_s": 15.187534334,
+  "valid": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "valid": true
+    },
+    {
+      "file": "README.md",
+      "valid": true
+    },
+    {
+      "file": "config.json",
+      "valid": true
+    },
+    {
+      "file": "encoding_qwen4.py",
+      "valid": true
+    },
+    {
+      "file": "generation_config.json",
+      "valid": true
+    },
+    {
+      "file": "model-00001-of-00007.safetensors",
+      "valid": true,
+      "sha256": "d749c002f404a445dbd02fcdd0de66b3511291c625665106d76769b2c1ed881a"
+    },
+    {
+      "file": "model-00002-of-00007.safetensors",
+      "valid": true,
+      "sha256": "9c2b2d23c48f885b2bb222a4fffdb5ccd239e52582b7fd2ec815a3d6c2d545ec"
+    },
+    {
+      "file": "model-00003-of-00007.safetensors",
+      "valid": true,
+      "sha256": "0fda9faa3bcf485eb7c676294b5b88cf83dd4e8a2385f293c377e870e6d0d001"
+    },
+    {
+      "file": "model-00004-of-00007.safetensors",
+      "valid": true,
+      "sha256": "6463c22d60f71386efdaefb2d4619db59d13aba891c55fa20a0ea5863f9c86e2"
+    },
+    {
+      "file": "model-00005-of-00007.safetensors",
+      "valid": true,
+      "sha256": "398b835c63e2382fc350f63aa31cfd74da78064909a8f0e9187ea293cffae585"
+    },
+    {
+      "file": "model-00006-of-00007.safetensors",
+      "valid": true,
+      "sha256": "cb1198bca2c9e9448fcef45f9d5b4efd3fc17fad81783276f65d007679830ed2"
+    },
+    {
+      "file": "model-00007-of-00007.safetensors",
+      "valid": true,
+      "sha256": "29afb6d6f9b8b9bef04a12fd10824026c6adbbc14014b224c8fe2f6365de112d"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "valid": true
+    },
+    {
+      "file": "oq_imatrix_report.json",
+      "valid": true
+    },
+    {
+      "file": "preprocessor_config.json",
+      "valid": true
+    },
+    {
+      "file": "processing_qwen4.py",
+      "valid": true
+    },
+    {
+      "file": "processor_config.json",
+      "valid": true
+    },
+    {
+      "file": "qwen4_detector.py",
+      "valid": true
+    },
+    {
+      "file": "tiktoken.model",
+      "valid": true,
+      "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+    },
+    {
+      "file": "tokenization_qwen4.py",
+      "valid": true
+    },
+    {
+      "file": "tokenizer_config.json",
+      "valid": true
+    },
+    {
+      "file": "video_preprocessor_config.json",
+      "valid": true
+    }
+  ]
+}

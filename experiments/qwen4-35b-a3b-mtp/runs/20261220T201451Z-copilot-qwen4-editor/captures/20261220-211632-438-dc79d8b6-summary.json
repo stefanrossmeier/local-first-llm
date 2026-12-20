@@ -1,0 +1,49 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "stream": true,
+  "max_tokens": null,
+  "temperature": null,
+  "message_count": 7,
+  "tool_count": 27,
+  "messages": [
+    {
+      "index": 0,
+      "role": "system",
+      "chars": 32514
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "chars": 698
+    },
+    {
+      "index": 2,
+      "role": "user",
+      "chars": 1565
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "chars": 3479
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "chars": 0
+    },
+    {
+      "index": 5,
+      "role": "tool",
+      "chars": 443
+    },
+    {
+      "index": 6,
+      "role": "user",
+      "chars": 5107
+    }
+  ],
+  "tools_chars": 67889,
+  "reasoning_effort": "low",
+  "path": "/v1/chat/completions",
+  "workload": "unlabeled-client"
+}

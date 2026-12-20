@@ -1,0 +1,1173 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "base_url": "http://127.0.0.1:8001",
+  "measurement": "scripted public-fixture API tool loops; not VS Code UI",
+  "runs": [
+    {
+      "task": "marker",
+      "effort": "off",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 1.294368166,
+          "first_event_s": 1.2939697079999999,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 25,
+            "total_tokens": 366,
+            "input_tokens": 341,
+            "output_tokens": 25,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.77,
+            "time_to_first_visible_token": 1.28,
+            "total_time": 1.28,
+            "prompt_eval_duration": 0.77,
+            "generation_duration": 0.51,
+            "prompt_tokens_per_second": 444.42,
+            "generation_tokens_per_second": 49.19
+          }
+        },
+        {
+          "wall_s": 0.7746237920000001,
+          "first_event_s": 0.54202175,
+          "first_answer_content_s": 0.54202175,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 11,
+            "total_tokens": 514,
+            "input_tokens": 503,
+            "output_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 336
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.53,
+            "time_to_first_visible_token": 0.53,
+            "total_time": 0.76,
+            "prompt_eval_duration": 0.53,
+            "generation_duration": 0.23,
+            "prompt_tokens_per_second": 314.23,
+            "generation_tokens_per_second": 47.13
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 2.06934925,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "off",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 1.182567041,
+          "first_event_s": 1.1822385830000002,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 25,
+            "total_tokens": 366,
+            "input_tokens": 341,
+            "output_tokens": 25,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.67,
+            "time_to_first_visible_token": 1.17,
+            "total_time": 1.17,
+            "prompt_eval_duration": 0.67,
+            "generation_duration": 0.5,
+            "prompt_tokens_per_second": 505.45,
+            "generation_tokens_per_second": 50.09
+          }
+        },
+        {
+          "wall_s": 0.7482757500000004,
+          "first_event_s": 0.5162353749999999,
+          "first_answer_content_s": 0.5162353749999999,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 11,
+            "total_tokens": 514,
+            "input_tokens": 503,
+            "output_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 336
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.51,
+            "time_to_first_visible_token": 0.51,
+            "total_time": 0.74,
+            "prompt_eval_duration": 0.51,
+            "generation_duration": 0.23,
+            "prompt_tokens_per_second": 330.15,
+            "generation_tokens_per_second": 47.27
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 1.9311642090000003,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "off",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 1.2035722499999997,
+          "first_event_s": 1.2032898330000004,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 25,
+            "total_tokens": 366,
+            "input_tokens": 341,
+            "output_tokens": 25,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.7,
+            "time_to_first_visible_token": 1.19,
+            "total_time": 1.19,
+            "prompt_eval_duration": 0.7,
+            "generation_duration": 0.49,
+            "prompt_tokens_per_second": 485.37,
+            "generation_tokens_per_second": 50.84
+          }
+        },
+        {
+          "wall_s": 0.737387,
+          "first_event_s": 0.5075249590000004,
+          "first_answer_content_s": 0.5075249590000004,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 11,
+            "total_tokens": 514,
+            "input_tokens": 503,
+            "output_tokens": 11,
+            "prompt_tokens_details": {
+              "cached_tokens": 336
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.5,
+            "time_to_first_visible_token": 0.5,
+            "total_time": 0.73,
+            "prompt_eval_duration": 0.5,
+            "generation_duration": 0.23,
+            "prompt_tokens_per_second": 336.17,
+            "generation_tokens_per_second": 47.7
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 1.9412629579999994,
+      "first_fix_passed": null
+    },
+    {
+      "task": "repair",
+      "effort": "off",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 1.7747049170000002,
+          "first_event_s": 1.7742102500000003,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 363,
+            "completion_tokens": 52,
+            "total_tokens": 415,
+            "input_tokens": 363,
+            "output_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.74,
+            "time_to_first_visible_token": 1.77,
+            "total_time": 1.77,
+            "prompt_eval_duration": 0.74,
+            "generation_duration": 1.02,
+            "prompt_tokens_per_second": 487.26,
+            "generation_tokens_per_second": 50.91
+          }
+        },
+        {
+          "wall_s": 1.721454166000001,
+          "first_event_s": 1.7211078749999995,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 598,
+            "completion_tokens": 56,
+            "total_tokens": 654,
+            "input_tokens": 598,
+            "output_tokens": 56,
+            "prompt_tokens_details": {
+              "cached_tokens": 358
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.6,
+            "time_to_first_visible_token": 1.71,
+            "total_time": 1.71,
+            "prompt_eval_duration": 0.6,
+            "generation_duration": 1.11,
+            "prompt_tokens_per_second": 401.21,
+            "generation_tokens_per_second": 50.29
+          }
+        },
+        {
+          "wall_s": 1.594509167,
+          "first_event_s": 0.3812994579999991,
+          "first_answer_content_s": 0.3812994579999991,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 686,
+            "completion_tokens": 61,
+            "total_tokens": 747,
+            "input_tokens": 686,
+            "output_tokens": 61,
+            "prompt_tokens_details": {
+              "cached_tokens": 593
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.37,
+            "time_to_first_visible_token": 0.37,
+            "total_time": 1.59,
+            "prompt_eval_duration": 0.37,
+            "generation_duration": 1.21,
+            "prompt_tokens_per_second": 250.56,
+            "generation_tokens_per_second": 50.25
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All tests passed (6/6).\n\n**Fix summary:** The original implementation used `sorted(set(values))`, which sorted the values and lost the first-occurrence order. I replaced it with `list(dict.fromkeys(values))`, which preserves insertion order while removing duplicates, satisfying the documented contract.",
+      "wall_s": 5.296264,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "off",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 1.770186958,
+          "first_event_s": 1.7697276249999998,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 52,
+            "total_tokens": 417,
+            "input_tokens": 365,
+            "output_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.72,
+            "time_to_first_visible_token": 1.76,
+            "total_time": 1.76,
+            "prompt_eval_duration": 0.72,
+            "generation_duration": 1.04,
+            "prompt_tokens_per_second": 505.56,
+            "generation_tokens_per_second": 50.07
+          }
+        },
+        {
+          "wall_s": 1.6836417079999997,
+          "first_event_s": 1.6832438330000006,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 600,
+            "completion_tokens": 56,
+            "total_tokens": 656,
+            "input_tokens": 600,
+            "output_tokens": 56,
+            "prompt_tokens_details": {
+              "cached_tokens": 360
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.58,
+            "time_to_first_visible_token": 1.67,
+            "total_time": 1.67,
+            "prompt_eval_duration": 0.58,
+            "generation_duration": 1.09,
+            "prompt_tokens_per_second": 411.47,
+            "generation_tokens_per_second": 51.37
+          }
+        },
+        {
+          "wall_s": 1.1517948329999985,
+          "first_event_s": 0.3586588329999998,
+          "first_answer_content_s": 0.3586588329999998,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 688,
+            "completion_tokens": 39,
+            "total_tokens": 727,
+            "input_tokens": 688,
+            "output_tokens": 39,
+            "prompt_tokens_details": {
+              "cached_tokens": 595
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.35,
+            "time_to_first_visible_token": 0.35,
+            "total_time": 1.14,
+            "prompt_eval_duration": 0.35,
+            "generation_duration": 0.79,
+            "prompt_tokens_per_second": 266.28,
+            "generation_tokens_per_second": 49.15
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All tests passed. The fix replaced `sorted(set(values))` with `list(dict.fromkeys(values))`, which preserves first-occurrence order while removing duplicates, as required by the contract.",
+      "wall_s": 4.773859124999998,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "off",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 1.7665088339999997,
+          "first_event_s": 1.766026667000002,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 52,
+            "total_tokens": 413,
+            "input_tokens": 361,
+            "output_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.74,
+            "time_to_first_visible_token": 1.75,
+            "total_time": 1.75,
+            "prompt_eval_duration": 0.74,
+            "generation_duration": 1.01,
+            "prompt_tokens_per_second": 485.18,
+            "generation_tokens_per_second": 51.56
+          }
+        },
+        {
+          "wall_s": 3.144953417,
+          "first_event_s": 0.5996016250000018,
+          "first_answer_content_s": 0.5996016250000018,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 596,
+            "completion_tokens": 129,
+            "total_tokens": 725,
+            "input_tokens": 596,
+            "output_tokens": 129,
+            "prompt_tokens_details": {
+              "cached_tokens": 356
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.59,
+            "time_to_first_visible_token": 0.59,
+            "total_time": 3.13,
+            "prompt_eval_duration": 0.59,
+            "generation_duration": 2.55,
+            "prompt_tokens_per_second": 409.75,
+            "generation_tokens_per_second": 50.67
+          }
+        },
+        {
+          "wall_s": 2.327139583000001,
+          "first_event_s": 0.47032762499999947,
+          "first_answer_content_s": 0.47032762499999947,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 757,
+            "completion_tokens": 92,
+            "total_tokens": 849,
+            "input_tokens": 757,
+            "output_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 591
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.46,
+            "time_to_first_visible_token": 0.46,
+            "total_time": 2.32,
+            "prompt_eval_duration": 0.46,
+            "generation_duration": 1.86,
+            "prompt_tokens_per_second": 360.76,
+            "generation_tokens_per_second": 49.52
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    seen = set()\n    result = []\n    for v in values:\n        if v not in seen:\n            seen.add(v)\n            result.append(v)\n    return result"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All 6 tests passed. The fix replaces `sorted(set(values))` with a loop that iterates through the input, tracking seen values in a set and appending each new value to a result list. This preserves first-occurrence order (e.g., `[3, 1, 3, 2, 1]` \u2192 `[3, 1, 2]`), handles empty input, and doesn't mutate the original list.",
+      "wall_s": 7.408188125000002,
+      "first_fix_passed": true
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 1.5454866669999987,
+          "first_event_s": 0.713543584,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 342,
+            "completion_tokens": 42,
+            "total_tokens": 384,
+            "input_tokens": 342,
+            "output_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "time_to_first_token": 0.7,
+            "time_to_first_visible_token": 0.7,
+            "total_time": 1.54,
+            "prompt_eval_duration": 0.7,
+            "generation_duration": 0.83,
+            "prompt_tokens_per_second": 485.84,
+            "generation_tokens_per_second": 50.46
+          }
+        },
+        {
+          "wall_s": 0.9781685410000023,
+          "first_event_s": 0.4972777910000019,
+          "first_answer_content_s": 0.7706362080000027,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 504,
+            "completion_tokens": 24,
+            "total_tokens": 528,
+            "input_tokens": 504,
+            "output_tokens": 24,
+            "prompt_tokens_details": {
+              "cached_tokens": 338
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12
+            },
+            "time_to_first_token": 0.49,
+            "time_to_first_visible_token": 0.49,
+            "total_time": 0.97,
+            "prompt_eval_duration": 0.49,
+            "generation_duration": 0.48,
+            "prompt_tokens_per_second": 341.26,
+            "generation_tokens_per_second": 49.83
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 2.5239821659999997,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 1.5309286249999978,
+          "first_event_s": 0.7122141669999991,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 42,
+            "total_tokens": 383,
+            "input_tokens": 341,
+            "output_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "time_to_first_token": 0.7,
+            "time_to_first_visible_token": 0.7,
+            "total_time": 1.52,
+            "prompt_eval_duration": 0.7,
+            "generation_duration": 0.82,
+            "prompt_tokens_per_second": 485.43,
+            "generation_tokens_per_second": 51.26
+          }
+        },
+        {
+          "wall_s": 0.9790077910000008,
+          "first_event_s": 0.5028363750000011,
+          "first_answer_content_s": 0.7674515409999998,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 24,
+            "total_tokens": 527,
+            "input_tokens": 503,
+            "output_tokens": 24,
+            "prompt_tokens_details": {
+              "cached_tokens": 337
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12
+            },
+            "time_to_first_token": 0.49,
+            "time_to_first_visible_token": 0.49,
+            "total_time": 0.97,
+            "prompt_eval_duration": 0.49,
+            "generation_duration": 0.48,
+            "prompt_tokens_per_second": 337.65,
+            "generation_tokens_per_second": 50.31
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 2.510257499999998,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 1.669736499999999,
+          "first_event_s": 0.7001004590000015,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 343,
+            "completion_tokens": 49,
+            "total_tokens": 392,
+            "input_tokens": 343,
+            "output_tokens": 49,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 23
+            },
+            "time_to_first_token": 0.69,
+            "time_to_first_visible_token": 0.69,
+            "total_time": 1.66,
+            "prompt_eval_duration": 0.69,
+            "generation_duration": 0.97,
+            "prompt_tokens_per_second": 497.63,
+            "generation_tokens_per_second": 50.51
+          }
+        },
+        {
+          "wall_s": 0.9737443750000025,
+          "first_event_s": 0.500861792000002,
+          "first_answer_content_s": 0.7644585419999999,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 505,
+            "completion_tokens": 24,
+            "total_tokens": 529,
+            "input_tokens": 505,
+            "output_tokens": 24,
+            "prompt_tokens_details": {
+              "cached_tokens": 339
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12
+            },
+            "time_to_first_token": 0.49,
+            "time_to_first_visible_token": 0.49,
+            "total_time": 0.96,
+            "prompt_eval_duration": 0.49,
+            "generation_duration": 0.47,
+            "prompt_tokens_per_second": 338.43,
+            "generation_tokens_per_second": 50.68
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 2.643827208000001,
+      "first_fix_passed": null
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 2.313445957999999,
+          "first_event_s": 0.7282092080000027,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 80,
+            "total_tokens": 441,
+            "input_tokens": 361,
+            "output_tokens": 80,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27
+            },
+            "time_to_first_token": 0.72,
+            "time_to_first_visible_token": 0.72,
+            "total_time": 2.3,
+            "prompt_eval_duration": 0.72,
+            "generation_duration": 1.59,
+            "prompt_tokens_per_second": 502.92,
+            "generation_tokens_per_second": 50.45
+          }
+        },
+        {
+          "wall_s": 1.8599833749999988,
+          "first_event_s": 0.5968628339999995,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 596,
+            "completion_tokens": 64,
+            "total_tokens": 660,
+            "input_tokens": 596,
+            "output_tokens": 64,
+            "prompt_tokens_details": {
+              "cached_tokens": 357
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7
+            },
+            "time_to_first_token": 0.59,
+            "time_to_first_visible_token": 0.59,
+            "total_time": 1.85,
+            "prompt_eval_duration": 0.59,
+            "generation_duration": 1.26,
+            "prompt_tokens_per_second": 407.68,
+            "generation_tokens_per_second": 50.66
+          }
+        },
+        {
+          "wall_s": 1.889989,
+          "first_event_s": 0.3650681250000005,
+          "first_answer_content_s": 0.3819717080000018,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 684,
+            "completion_tokens": 79,
+            "total_tokens": 763,
+            "input_tokens": 684,
+            "output_tokens": 79,
+            "prompt_tokens_details": {
+              "cached_tokens": 592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.35,
+            "time_to_first_visible_token": 0.35,
+            "total_time": 1.88,
+            "prompt_eval_duration": 0.35,
+            "generation_duration": 1.53,
+            "prompt_tokens_per_second": 259.79,
+            "generation_tokens_per_second": 51.78
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All 6 tests pass. The fix replaced `sorted(set(values))` with `list(dict.fromkeys(values))`, which removes duplicates while preserving first-occurrence order (e.g., `[3, 1, 3, 2, 1]` \u2192 `[3, 1, 2]`), handles empty input, and doesn't mutate the original list.",
+      "wall_s": 6.230743041999997,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 1.7706257079999972,
+          "first_event_s": 0.727519958000002,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 53,
+            "total_tokens": 414,
+            "input_tokens": 361,
+            "output_tokens": 53,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.72,
+            "time_to_first_visible_token": 0.72,
+            "total_time": 1.76,
+            "prompt_eval_duration": 0.72,
+            "generation_duration": 1.04,
+            "prompt_tokens_per_second": 502.67,
+            "generation_tokens_per_second": 50.8
+          }
+        },
+        {
+          "wall_s": 1.8304998330000046,
+          "first_event_s": 0.5893864579999999,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 596,
+            "completion_tokens": 64,
+            "total_tokens": 660,
+            "input_tokens": 596,
+            "output_tokens": 64,
+            "prompt_tokens_details": {
+              "cached_tokens": 357
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7
+            },
+            "time_to_first_token": 0.58,
+            "time_to_first_visible_token": 0.58,
+            "total_time": 1.82,
+            "prompt_eval_duration": 0.58,
+            "generation_duration": 1.24,
+            "prompt_tokens_per_second": 412.4,
+            "generation_tokens_per_second": 51.54
+          }
+        },
+        {
+          "wall_s": 1.8833419589999991,
+          "first_event_s": 0.3604953749999993,
+          "first_answer_content_s": 0.3790031670000005,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 684,
+            "completion_tokens": 78,
+            "total_tokens": 762,
+            "input_tokens": 684,
+            "output_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 592
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.35,
+            "time_to_first_visible_token": 0.35,
+            "total_time": 1.87,
+            "prompt_eval_duration": 0.35,
+            "generation_duration": 1.52,
+            "prompt_tokens_per_second": 262.23,
+            "generation_tokens_per_second": 51.19
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))\n"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All 6 tests pass. The fix replaces `sorted(set(values))` with `list(dict.fromkeys(values))`, which removes duplicates while preserving first-occurrence order (e.g., `[3, 1, 3, 2, 1]` \u2192 `[3, 1, 2]`), handles empty input, and doesn't mutate the input.",
+      "wall_s": 5.654618500000005,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 1.7673585840000001,
+          "first_event_s": 0.7275803340000024,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 351,
+            "completion_tokens": 53,
+            "total_tokens": 404,
+            "input_tokens": 351,
+            "output_tokens": 53,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.72,
+            "time_to_first_visible_token": 0.72,
+            "total_time": 1.76,
+            "prompt_eval_duration": 0.72,
+            "generation_duration": 1.04,
+            "prompt_tokens_per_second": 490.04,
+            "generation_tokens_per_second": 50.96
+          }
+        },
+        {
+          "wall_s": 1.7128473329999991,
+          "first_event_s": 0.6052684580000047,
+          "first_answer_content_s": null,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 586,
+            "completion_tokens": 57,
+            "total_tokens": 643,
+            "input_tokens": 586,
+            "output_tokens": 57,
+            "prompt_tokens_details": {
+              "cached_tokens": 347
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.59,
+            "time_to_first_visible_token": 0.6,
+            "total_time": 1.7,
+            "prompt_eval_duration": 0.59,
+            "generation_duration": 1.11,
+            "prompt_tokens_per_second": 401.74,
+            "generation_tokens_per_second": 51.43
+          }
+        },
+        {
+          "wall_s": 1.8863902089999982,
+          "first_event_s": 0.3631375419999969,
+          "first_answer_content_s": 0.3806180420000018,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 674,
+            "completion_tokens": 78,
+            "total_tokens": 752,
+            "input_tokens": 674,
+            "output_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 582
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "time_to_first_token": 0.35,
+            "time_to_first_visible_token": 0.35,
+            "total_time": 1.88,
+            "prompt_eval_duration": 0.35,
+            "generation_duration": 1.52,
+            "prompt_tokens_per_second": 260.71,
+            "generation_tokens_per_second": 51.18
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "All 6 tests pass. The fix replaced `sorted(set(values))` with `list(dict.fromkeys(values))`, which removes duplicates while preserving first-occurrence order (e.g., `[3, 1, 3, 2, 1]` \u2192 `[3, 1, 2]`), handles empty input, and doesn't mutate the input.",
+      "wall_s": 5.5411770410000045,
+      "first_fix_passed": true
+    }
+  ],
+  "measurement_complete": true,
+  "all_tasks_passed": true
+}

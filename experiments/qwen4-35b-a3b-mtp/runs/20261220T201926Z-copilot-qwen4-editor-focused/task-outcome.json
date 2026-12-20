@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "agent": "Local Qwen4",
+  "reasoning_effort": "low",
+  "tools": 11,
+  "tasks": [
+    {
+      "task": "marker_cold_prefix",
+      "passed": true,
+      "ui_reported_seconds_rounded": 31,
+      "expected_answer": "LOCAL-QWEN4-READY-731"
+    },
+    {
+      "task": "code_review_same_chat",
+      "passed": true,
+      "ui_reported_seconds_rounded": 8,
+      "corrected_function_tests_passed": 6,
+      "corrected_function_tests_total": 6
+    },
+    {
+      "task": "marker_new_chat_warm_server",
+      "passed": true,
+      "ui_reported_seconds_rounded": 9,
+      "expected_answer": "LOCAL-QWEN4-READY-731"
+    }
+  ]
+}
