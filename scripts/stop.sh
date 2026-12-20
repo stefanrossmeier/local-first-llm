@@ -15,7 +15,8 @@ stop_pidfile() {
     pid="$(cat "$file")"
     if kill -0 "$pid" 2>/dev/null; then
       command="$(ps -p "$pid" -o command= 2>/dev/null || true)"
-      if [[ "$command" == *"$expected_command"* && "$command" == *"--port $expected_port"* ]]; then
+      if [[ "$command" == *"$expected_command"* && "$command" == *"--port $expected_port"* ]] \
+        || { [[ "$name" == "oMLX" && "$command" == "omlx-server"* ]] && pid_owns_listener "$pid" "$expected_port"; }; then
         echo "Stopping $name (PID $pid)..."
         kill "$pid" 2>/dev/null || true
         for _ in {1..20}; do
@@ -25,6 +26,7 @@ stop_pidfile() {
         kill -9 "$pid" 2>/dev/null || true
       else
         echo "Not stopping PID $pid from $file: it does not match $name."
+        return 1
       fi
     fi
     rm -f "$file"

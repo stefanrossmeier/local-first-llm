@@ -1,0 +1,18 @@
+test_detached_launcher_creates_independent_session (test_lifecycle.LifecycleTests.test_detached_launcher_creates_independent_session) ... ok
+test_start_rejects_an_untracked_healthy_listener (test_lifecycle.LifecycleTests.test_start_rejects_an_untracked_healthy_listener) ... ok
+test_stop_handles_renamed_omlx_with_matching_listener (test_lifecycle.LifecycleTests.test_stop_handles_renamed_omlx_with_matching_listener) ... ok
+test_stop_preserves_unrelated_process_and_pidfile (test_lifecycle.LifecycleTests.test_stop_preserves_unrelated_process_and_pidfile) ... ok
+test_empty_capture_is_not_success_evidence (test_qwen4.EditorCaptureTests.test_empty_capture_is_not_success_evidence) ... ok
+test_excludes_scripted_traffic_and_retains_failed_editor_calls (test_qwen4.EditorCaptureTests.test_excludes_scripted_traffic_and_retains_failed_editor_calls) ... ok
+test_malformed_configuration_fails (test_qwen4.ProviderTests.test_malformed_configuration_fails) ... ok
+test_preserves_other_provider_and_is_idempotent (test_qwen4.ProviderTests.test_preserves_other_provider_and_is_idempotent) ... ok
+test_reasoning_is_separate_from_answer_and_tool_timing (test_qwen4.ProxyTimingTests.test_reasoning_is_separate_from_answer_and_tool_timing) ... ok
+test_stream_error_and_usage_are_retained (test_qwen4.ProxyTimingTests.test_stream_error_and_usage_are_retained) ... ok
+test_correct_fix_runs_contract_cases (test_qwen4.RepairValidationTests.test_correct_fix_runs_contract_cases) ... ok
+test_original_bug_is_detected (test_qwen4.RepairValidationTests.test_original_bug_is_detected) ... ok
+test_unsafe_code_is_rejected (test_qwen4.RepairValidationTests.test_unsafe_code_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.241s
+
+OK

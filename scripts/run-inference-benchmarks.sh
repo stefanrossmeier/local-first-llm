@@ -46,6 +46,7 @@ export BENCH_SLO_TTFT_SECONDS BENCH_SLO_MIN_TG_TPS
 } > "$OUT_DIR/environment.txt"
 
 public_hardware_summary > "$OUT_DIR/hardware.txt" 2>&1 || true
+python3 "$SCRIPT_DIR/capture-runtime.py" > "$OUT_DIR/runtime.json"
 vm_stat > "$OUT_DIR/vm-stat-before.txt" 2>&1 || true
 curl -s "$BASE_URL/v1/models" > "$OUT_DIR/models.json" || true
 curl -s "$BASE_URL/api/status" > "$OUT_DIR/api-status-before.json" || true

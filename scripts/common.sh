@@ -67,6 +67,12 @@ public_kernel_summary() {
   uname -srm
 }
 
+# oMLX 0.8.x changes its process title to `omlx-server`; command text alone
+# cannot verify lifecycle ownership. Check the tracked PID's listening socket.
+pid_owns_listener() {
+  lsof -nP -a -p "$1" -iTCP:"$2" -sTCP:LISTEN -t >/dev/null 2>&1
+}
+
 public_hardware_summary() {
   system_profiler SPHardwareDataType 2>/dev/null \
     | sed -E \

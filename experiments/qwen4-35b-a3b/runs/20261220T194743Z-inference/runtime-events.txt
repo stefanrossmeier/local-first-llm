@@ -1,0 +1,115 @@
+2026-12-20 20:47:40,502 - omlx.model_discovery - INFO - Discovered model: Qwen4-35B-A3B-oQ4e-mtp (type: vlm, engine: vlm, size: 34.44GB, text-only: 33.56GB)
+2026-12-20 20:47:40,561 - omlx.server - INFO - Memory guard tier: balanced (guard on)
+2026-12-20 20:47:40,641 - omlx.process_memory_enforcer - WARNING - Metal cap (37.4GB, Apple max_recommended_working_set_size) is below the oMLX static ceiling (44.2GB); leaving Apple's default Metal cap active because iogpu.wired_limit_mb is unset. Raise it with: sudo sysctl iogpu.wired_limit_mb=45219
+2026-12-20 20:47:40,641 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=balanced, ceiling=31.7GB, interval=1.0s)
+2026-12-20 20:47:44,235 - omlx.engine_pool - WARNING - Qwen4-Exp PLE forced to SSD for Qwen4-35B-A3B-oQ4e-mtp: resident 37.0GB leaves no room to serve prompts under the 34.0GB memory ceiling (mmap needs 23.5GB). Decode will be roughly 2.5x slower than a resident load.
+2026-12-20 20:47:44,236 - omlx.engine_pool - INFO - Loading model: Qwen4-35B-A3B-oQ4e-mtp
+2026-12-20 20:47:44,258 - omlx.patches.mlx_vlm_qwen4_exp_compat - INFO - Qwen4-Exp mlx-vlm compatibility patch applied
+2026-12-20 20:47:44,258 - omlx.utils.model_loading - INFO - Qwen4-Exp mlx-vlm compatibility patch applied for ~/llm/Models/MLX/Qwen4-35B-A3B-oQ4e-mtp
+2026-12-20 20:47:44,259 - omlx.patches.mlx_vlm_qwen4_exp_compat - INFO - Qwen4-Exp PLE mode for ~/llm/Models/MLX/Qwen4-35B-A3B-oQ4e-mtp: mmap
+2026-12-20 20:47:44,268 - omlx.engine.vlm - INFO - qwen4_moe pre-quantization sanitize active for Qwen4-35B-A3B-oQ4e-mtp
+2026-12-20 20:47:44,607 - mlx_vlm.models.qwen4_exp.qwen4_exp - INFO - Enabled Qwen4-Exp hyper-connection optimizations: 80 exact hybrid projection pairs, 81 compiled decode paths
+2026-12-20 20:47:52,525 - omlx.engine.vlm - INFO - VLMBatchedEngine loaded: ~/llm/Models/MLX/Qwen4-35B-A3B-oQ4e-mtp
+2026-12-20 20:47:52,527 - omlx.engine_pool - INFO - Loaded model: Qwen4-35B-A3B-oQ4e-mtp (actual: 20.83GB, local estimate: 21.92GB, full model: 34.44GB, total: 21.92GB)
+2026-12-20 20:47:54,949 - mlx_vlm.models.qwen4_exp.language - INFO - PLE gather-ahead active: next prefill chunk rows are gathered during the current chunk
+2026-12-20 20:47:58,120 - omlx.patches.qwen35_gdn_prework - INFO - Qwen4 fused B1/T1 GDN decode prework and norm-gate engaged
+2026-12-20 20:47:58,881 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 1 tokens in 6.34s (20.7 tok/s), prompt: 65, finish_reason=stop, max_tokens=16, request_max_tokens=16, stream_model_ttft=6.29s, stream_visible_ttft=6.29s
+2026-12-20 20:47:58,936 - omlx.patches.qwen35_gdn_prework - INFO - Qwen4 fused GDN prefill prework and norm-gate engaged
+2026-12-20 20:48:06,026 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 7.10s (50.8 tok/s), prompt: 1024, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=2.06s, stream_visible_ttft=2.06s
+2026-12-20 20:48:12,760 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 6.68s (50.5 tok/s), prompt: 1026, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=1.61s, stream_visible_ttft=1.61s
+2026-12-20 20:48:22,275 - omlx.scheduler - INFO - Qwen4 prefill pricing route corrected after execution: rid=1a814252-29c6-4e8d-bddd-05295f0fe841 predicted=mask_dense actual=gathered query=1 kv_len=4095
+2026-12-20 20:48:28,317 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 15.51s (48.9 tok/s), prompt: 4100, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=10.28s, stream_visible_ttft=10.28s
+2026-12-20 20:48:42,350 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 13.98s (49.3 tok/s), prompt: 4101, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=8.79s, stream_visible_ttft=8.79s
+2026-12-20 20:49:08,633 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 26.22s (45.3 tok/s), prompt: 8178, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=20.58s, stream_visible_ttft=20.58s
+2026-12-20 20:49:35,221 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 26.53s (47.6 tok/s), prompt: 8206, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=21.16s, stream_visible_ttft=21.16s
+2026-12-20 20:50:25,545 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 50.27s (47.0 tok/s), prompt: 16396, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=44.81s, stream_visible_ttft=44.81s
+2026-12-20 20:51:15,763 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 50.15s (47.2 tok/s), prompt: 16393, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=44.73s, stream_visible_ttft=44.73s
+2026-12-20 20:52:06,976 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.0GB)
+2026-12-20 20:52:06,976 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:13,001 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=6.9GB)
+2026-12-20 20:52:13,001 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:15,008 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.1GB)
+2026-12-20 20:52:15,009 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:17,014 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.2GB)
+2026-12-20 20:52:17,014 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:18,014 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.4GB)
+2026-12-20 20:52:18,014 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:19,015 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:52:19,016 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:20,017 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.2GB)
+2026-12-20 20:52:20,017 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:21,020 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.3GB)
+2026-12-20 20:52:21,020 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 5/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:25,028 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=4.3GB)
+2026-12-20 20:52:25,028 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:26,031 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.4GB)
+2026-12-20 20:52:26,031 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:27,035 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=3.4GB)
+2026-12-20 20:52:27,035 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:28,039 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.9GB)
+2026-12-20 20:52:28,039 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:28,338 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'Qwen4-35B-A3B-oQ4e-mtp' for request b872be07-8d0d-4f4a-9eae-ff2def63ceec
+2026-12-20 20:52:37,054 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=4.4GB)
+2026-12-20 20:52:37,054 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:38,056 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.8GB)
+2026-12-20 20:52:38,056 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:39,058 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=3.1GB)
+2026-12-20 20:52:39,058 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:40,060 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.8GB)
+2026-12-20 20:52:40,061 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:43,079 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.8GB)
+2026-12-20 20:52:43,079 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:44,081 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:52:44,081 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:45,083 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.8GB)
+2026-12-20 20:52:45,083 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:46,085 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:52:46,085 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:47,088 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=8.0GB)
+2026-12-20 20:52:47,088 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 5/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:52:58,157 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 102.32s (45.9 tok/s), prompt: 32423, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=96.74s, stream_visible_ttft=96.74s
+2026-12-20 20:53:45,321 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=6.8GB)
+2026-12-20 20:53:45,321 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:53:47,325 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=6.8GB)
+2026-12-20 20:53:47,325 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:53:51,332 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=6.8GB)
+2026-12-20 20:53:51,332 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:53:53,334 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=5.7GB)
+2026-12-20 20:53:53,334 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:53:54,335 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=5.7GB)
+2026-12-20 20:53:54,335 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:53:54,722 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'Qwen4-35B-A3B-oQ4e-mtp' for request 47b51054-d993-48e2-9488-992926550880
+2026-12-20 20:53:54,778 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'Qwen4-35B-A3B-oQ4e-mtp' for request 47b51054-d993-48e2-9488-992926550880
+2026-12-20 20:54:03,347 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=5.3GB)
+2026-12-20 20:54:03,347 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:04,362 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.2GB)
+2026-12-20 20:54:04,362 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:05,364 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.8GB)
+2026-12-20 20:54:05,364 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:06,366 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:54:06,366 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:09,374 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.7GB)
+2026-12-20 20:54:09,374 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:10,375 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:54:10,376 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:11,377 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.7GB)
+2026-12-20 20:54:11,377 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:14,380 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.9GB)
+2026-12-20 20:54:14,380 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:15,394 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=3.1GB)
+2026-12-20 20:54:15,394 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:16,395 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=4.9GB)
+2026-12-20 20:54:16,395 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:17,397 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.9GB)
+2026-12-20 20:54:17,397 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:18,399 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.1GB)
+2026-12-20 20:54:18,399 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 5/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:21,405 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=4.3GB)
+2026-12-20 20:54:21,405 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:22,407 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=3.6GB)
+2026-12-20 20:54:22,407 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 2/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:23,410 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=7.9GB)
+2026-12-20 20:54:23,410 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 3/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:24,412 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.2GB)
+2026-12-20 20:54:24,415 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 4/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-20 20:54:35,779 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ4e-mtp, 256 tokens in 97.54s (45.9 tok/s), prompt: 32426, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=91.96s, stream_visible_ttft=91.96s

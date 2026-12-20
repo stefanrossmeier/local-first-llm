@@ -1,0 +1,77 @@
+{
+  "serving_settings": {
+    "server": {
+      "burst_decode_mode": "balanced",
+      "preserve_mid_system_cache": true,
+      "gpu_keep_warm_interval": 0.5
+    },
+    "memory": {
+      "prefill_memory_guard": true,
+      "memory_guard_tier": "balanced",
+      "memory_guard_custom_ceiling_gb": 0.0,
+      "soft_threshold": 0.85,
+      "hard_threshold": 0.95,
+      "prefill_safe_zone_ratio": 0.8
+    },
+    "cache": {
+      "enabled": true,
+      "hot_cache_only": false,
+      "gdn_ssd_split_enabled": true,
+      "gdn_snapshot_storage": "auto",
+      "gdn_ssd_pending_max_size": "512MB",
+      "gdn_sidecar_precision": "fp32",
+      "ssd_cache_max_size": "auto",
+      "hot_cache_max_size": "0",
+      "hot_cache_write_through": false,
+      "initial_cache_blocks": 256
+    },
+    "scheduler": {
+      "max_concurrent_requests": 8,
+      "chunked_prefill": false,
+      "prefill_priority": "context",
+      "decode_fairness": true
+    }
+  },
+  "packages": {
+    "omlx": "0.8.7",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.3.dev8+g0d4d3d04f",
+    "mlx-vlm": "0.8.1"
+  },
+  "implementation_sha256": {
+    "config/chatLanguageModels.provider.json": "b882930ca91e4793eba467e5f3a70f54d51bdfa1425d62358428f1cb52ef92ef",
+    "config/chatLanguageModels.provider.qwen38-35b-a3b-distill.json": "388b707324b5f5859c2dc3d7b28e692c7b2707de50046d13c83009354fa8218e",
+    "config/chatLanguageModels.provider.qwen4-35b-a3b.json": "6f34214f73b9f6bb501513d2c6953134688c94053e9c7cc2d30d764408902dd2",
+    "config/model-profiles/qwen38-35b-a3b-distill.env": "ea3ada0ed40145de57d4161fde49a3271d519126145216dd49bc48746dac16a3",
+    "config/model-profiles/qwen4-35b-a3b-mtp.env": "29e649d63758d53bdeb749c156ac94d1066046b75bd5787300511dd91e17791e",
+    "config/model-profiles/qwen4-35b-a3b.env": "8a6fe451f5c858a752cb84343d3c351386e453eac396ebb2ec3f3edbdc37ebdc",
+    "copilot-proxy/proxy.py": "c136da233c0f9ba502949702087eff59e3c7fee40a77a4840da2df6c4d1da628",
+    "experiments/qwen4-35b-a3b/fixture/README.md": "f0f184d868fc8c74c515861239a3f9f7cbff631a6cd0920612e5c6331324df8d",
+    "experiments/qwen4-35b-a3b/fixture/src/normalize.py": "c94e230041456290998280bed23faed7afdf1e8cec76a41240e16113d7229188",
+    "scripts/benchmark-api.sh": "0139a36ba901ffe8ee717ff932a4648cdde5b6fe2e5f00f4dc289afd45653cc8",
+    "scripts/benchmark-coding.py": "71700ed8308d1eacdb771620dcb8ba778ece61caa9a1f0baba2625f2ea0d0643",
+    "scripts/benchmark-inference.py": "b938c4c9d64f0c6589e9f0195b1299ac0599717b9ae0c9a109f03062bda617b9",
+    "scripts/capture-runtime.py": "c199882488c0061d927d5145af661432b33d5d36fa39eb5fb6ad2bc8e25072b1",
+    "scripts/common.sh": "f5beddc6ec8a7c9e31829f910fabd615555a91cf41eabe41bf798d94ee78b851",
+    "scripts/configure-omlx-model.sh": "1e248a5e391c78ab130d4dd67e1806d3d493bee4f573456b2d05cf899e2a4503",
+    "scripts/copilot-experiment.sh": "36a1ec912e1351f679295737356e5410803ee07130377b107e9d0d1a1891951b",
+    "scripts/download-model.sh": "f259e0914d107c4455c5b8f2ff421d8f7b10c79f4c39196e7f0fcc16bd1d6361",
+    "scripts/install-vscode-model.py": "6f1e8d0896569422554b3c2b8973c6cea3c365b623da95292be0b79d350bcea8",
+    "scripts/latest-proxy-summary.sh": "1c12c5f0deaadb7739662e19b6406c856d702fb3cf9ad3fd7d1a4cac202d8438",
+    "scripts/launch-background.py": "ca19035856397fa5876950e49141da51dfa985981e22c063b1fd9d66b385a16c",
+    "scripts/run-coding-benchmarks.sh": "d476452947e95bffe5f8f5f895258e2bc2ef0be65ff3fcc028a053a834f01c16",
+    "scripts/run-inference-benchmarks.sh": "0a6c224ac2610aa19138202212df51f5878a580ee997503d70eea5927ed59e43",
+    "scripts/run-qwen4-experiment.sh": "11818ea709debd7eb9fb71cb63bbae2bb9ad6038eae0d4739915b5ab6ee69acc",
+    "scripts/select-model-profile.sh": "ca6e2b9c88121252f4ee16eb8c3dcc587d9c573c229597e5aa2dda1d4be11f1d",
+    "scripts/setup-all.sh": "84b3f870740da8a436dd2dab142d6aa8827ba4ba28ab4ea13288e95cc08d788b",
+    "scripts/setup-omlx.sh": "fde650c6879858699416770070f29aa26bf9203926d5f20b9a5cfc6f71cb0aba",
+    "scripts/setup-proxy.sh": "74e6ef6d3b82b5b4c48132d515ed349ee12a0257fadae4d70f633d8aece3b054",
+    "scripts/setup-qwen38-distill.sh": "403b2d35d4d1576ca5776baea9f231710f3801f1631c78b7ce12173ce8626a12",
+    "scripts/setup-qwen4.sh": "701b353c5e14037e41d0c89414b7e07ce1d9365ab761d0247ff5174c3a33fa97",
+    "scripts/start.sh": "0fca36c46099b292c70ce6e5695bfebdf17f5d8159a14bf3379995ebf8992b8b",
+    "scripts/status.sh": "6e81ead7b5779b418fde4b5fbef2b81168f2decde949b7bf110afc1408e15269",
+    "scripts/stop.sh": "51f42d50796a7b7c72766e47d0efbf7da5919da87cbbc71e5ebee6479e83ab48",
+    "scripts/summarize-copilot.py": "25f42dab75f8e62baacaae27dca831c88912783fda8bc4aa2406a88b61f88a56",
+    "scripts/verify-qwen4-model.py": "d221f124567f74d7f4fb4898f0fedeb067ca96acb633010573f32ae132bbd111"
+  }
+}

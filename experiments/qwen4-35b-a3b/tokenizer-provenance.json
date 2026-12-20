@@ -1,0 +1,26 @@
+{
+  "official_model": "Qwen/Qwen4-35B-A3B",
+  "official_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "files": [
+    {
+      "file": "encoding_qwen4.py",
+      "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+      "matches_official": true
+    },
+    {
+      "file": "tokenization_qwen4.py",
+      "sha256": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+      "matches_official": true
+    },
+    {
+      "file": "processing_qwen4.py",
+      "sha256": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+      "matches_official": true
+    },
+    {
+      "file": "qwen4_detector.py",
+      "sha256": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+      "matches_official": true
+    }
+  ]
+}

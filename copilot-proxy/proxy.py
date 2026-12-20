@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import uuid
 from pathlib import Path
 
 import httpx
@@ -99,6 +100,15 @@ def _update_stream_metrics(event_text, state, started):
             visible = delta.get("content") or delta.get("reasoning_content") or delta.get("tool_calls")
             if visible and state.get("first_visible_s") is None:
                 state["first_visible_s"] = time.perf_counter() - started
+            for delta_key, timing_key in (
+                ("content", "first_content_s"),
+                ("reasoning_content", "first_reasoning_s"),
+                ("tool_calls", "first_tool_call_s"),
+            ):
+                if delta.get(delta_key) and state.get(timing_key) is None:
+                    state[timing_key] = time.perf_counter() - started
+        if data.get("error"):
+            state["stream_error"] = data["error"]
 
 
 def _write_response_summary(path, summary):
@@ -112,7 +122,7 @@ async def proxy(path: str, request: Request):
     body = await request.body()
     timestamp = time.strftime("%Y%m%d-%H%M%S")
     millis = int((time.time() % 1) * 1000)
-    stem = f"{timestamp}-{millis:03d}"
+    stem = f"{timestamp}-{millis:03d}-{uuid.uuid4().hex[:8]}"
     response_path = LOG_DIR / f"{stem}-response.json"
 
     headers = dict(request.headers)
@@ -125,6 +135,8 @@ async def proxy(path: str, request: Request):
         try:
             data = json.loads(body)
             summary = summarize_json(data)
+            summary["path"] = f"/{path}"
+            summary["workload"] = request.headers.get("x-local-first-llm-workload", "unlabeled-client")
             summary_path = LOG_DIR / f"{stem}-summary.json"
             summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
 
@@ -165,7 +177,9 @@ async def proxy(path: str, request: Request):
 
     if "text/event-stream" in content_type:
         async def iterator():
-            state = {"first_visible_s": None, "finish_reason": None, "usage": None}
+            state = {"first_visible_s": None, "first_content_s": None,
+                     "first_reasoning_s": None, "first_tool_call_s": None,
+                     "finish_reason": None, "usage": None}
             parse_buffer = b""
             try:
                 async for chunk in upstream.aiter_bytes():

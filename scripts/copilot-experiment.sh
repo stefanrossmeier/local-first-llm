@@ -26,12 +26,14 @@ capture_environment() {
     echo "hf_model_revision=$HF_MODEL_REVISION"
     echo "model_id=$MODEL_ID"
     echo "model_max_context_window=${MODEL_MAX_CONTEXT_WINDOW:-}"
+    echo "vscode_version=$(code --version 2>/dev/null | head -1 || true)"
     echo "omlx_version=$(omlx --version 2>/dev/null || true)"
     echo "repo_git_commit=$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || true)"
     echo "kernel=$(public_kernel_summary)"
     sw_vers 2>/dev/null || true
   } > "$out_dir/environment.txt"
   public_hardware_summary > "$out_dir/hardware.txt" 2>&1 || true
+  python3 "$SCRIPT_DIR/capture-runtime.py" > "$out_dir/runtime.json"
   if [[ -f "$HOME/.omlx/model_settings.json" ]]; then
     MODEL_ID="$MODEL_ID" python3 - "$HOME/.omlx/model_settings.json" <<'PY' > "$out_dir/omlx-model-settings.json"
 import json, os, sys
@@ -78,7 +80,7 @@ case "$ACTION" in
       PROXY_OFFSET=0
     fi
 
-    OUT_DIR="$OUT_DIR" MARKER_FILE="$MARKER_FILE" OMLX_OFFSET="$OMLX_OFFSET" PROXY_OFFSET="$PROXY_OFFSET" \
+    MODEL_ID="$MODEL_ID" OUT_DIR="$OUT_DIR" MARKER_FILE="$MARKER_FILE" OMLX_OFFSET="$OMLX_OFFSET" PROXY_OFFSET="$PROXY_OFFSET" \
       OMLX_LOG="$OMLX_LOG" PROXY_LOG="$PROXY_LOG" python3 <<'PY' > "$STATE_FILE"
 import json, os
 print(json.dumps({
@@ -88,6 +90,7 @@ print(json.dumps({
     "omlx_offset": int(os.environ["OMLX_OFFSET"]),
     "proxy_log": os.environ["PROXY_LOG"],
     "proxy_offset": int(os.environ["PROXY_OFFSET"]),
+    "model_id": os.environ["MODEL_ID"],
 }, indent=2))
 PY
 
@@ -121,7 +124,7 @@ Output directory:
   $OUT_DIR
 
 Now use VS Code Copilot Chat with:
-  Qwen3.8 35B-A3B Distill MLX
+  $MODEL_ID
 
 Suggested sequence:
   1. Fresh chat: run one representative coding/agent task.
@@ -143,7 +146,7 @@ MSG
 import json, os, shlex
 from pathlib import Path
 s = json.loads(Path(os.environ["STATE_FILE"]).read_text())
-for key in ("out_dir", "marker_file", "omlx_log", "proxy_log"):
+for key in ("out_dir", "marker_file", "omlx_log", "proxy_log", "model_id"):
     print(f"{key.upper()}={shlex.quote(str(s[key]))}")
 for key in ("omlx_offset", "proxy_offset"):
     print(f"{key.upper()}={int(s[key])}")
@@ -162,78 +165,7 @@ PY
       tail -c +$((PROXY_OFFSET + 1)) "$PROXY_LOG" > "$OUT_DIR/copilot-proxy-session.log" 2>/dev/null || cp "$PROXY_LOG" "$OUT_DIR/copilot-proxy-session.log"
     fi
 
-    OUT_DIR="$OUT_DIR" python3 <<'PY'
-import json
-import os
-from pathlib import Path
-
-out = Path(os.environ["OUT_DIR"])
-cap = out / "captures"
-rows = []
-for req_path in sorted(cap.glob("*-summary.json")):
-    stem = req_path.name[:-len("-summary.json")]
-    res_path = cap / f"{stem}-response.json"
-    req = json.loads(req_path.read_text())
-    res = json.loads(res_path.read_text()) if res_path.exists() else {}
-    usage = res.get("usage") or {}
-    details = usage.get("prompt_tokens_details") or {}
-    messages_chars = sum(int(m.get("chars") or 0) for m in req.get("messages", []))
-    row = {
-        "stem": stem,
-        "model": req.get("model"),
-        "message_count": req.get("message_count"),
-        "messages_chars": messages_chars,
-        "tool_count": req.get("tool_count", 0),
-        "tools_chars": req.get("tools_chars", 0),
-        "status_code": res.get("status_code"),
-        "wall_s": res.get("wall_s"),
-        "proxy_first_visible_s": res.get("first_visible_s"),
-        "prompt_tokens": usage.get("prompt_tokens"),
-        "completion_tokens": usage.get("completion_tokens"),
-        "cached_tokens": details.get("cached_tokens"),
-        "ttft_s": usage.get("time_to_first_token"),
-        "visible_ttft_s": usage.get("time_to_first_visible_token"),
-        "pp_tps": usage.get("prompt_tokens_per_second"),
-        "tg_tps": usage.get("generation_tokens_per_second"),
-        "finish_reason": res.get("finish_reason"),
-    }
-    rows.append(row)
-
-summary = {"requests": rows, "request_count": len(rows)}
-(out / "copilot-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-
-def f(v, digits=1):
-    if v is None:
-        return "—"
-    if isinstance(v, int):
-        return f"{v:,}"
-    if isinstance(v, float):
-        return f"{v:.{digits}f}"
-    return str(v)
-
-lines = [
-    "# VS Code Copilot Chat experiment capture",
-    "",
-    "This is measurement output, not the final experiment documentation.",
-    "",
-    "| Request | Messages | Tools | Prompt tokens | Cached | PP tok/s | TG tok/s | TTFT | visible TTFT | wall |",
-    "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-]
-for i, r in enumerate(rows, 1):
-    lines.append(
-        f"| {i} | {f(r['message_count'])} | {f(r['tool_count'])} | {f(r['prompt_tokens'])} | "
-        f"{f(r['cached_tokens'])} | {f(r['pp_tps'])} | {f(r['tg_tps'])} | "
-        f"{f(r['ttft_s'],2)} s | {f(r['visible_ttft_s'],2)} s | {f(r['wall_s'],2)} s |"
-    )
-if not rows:
-    lines += ["", "No chat-completion request summaries were captured. Check `copilot-proxy-session.log`."]
-else:
-    lines += [
-        "",
-        "The request summaries intentionally omit message bodies by default. `tools_chars` and message character counts remain in the JSON for context-overhead analysis.",
-    ]
-(out / "copilot-summary.md").write_text("\n".join(lines) + "\n")
-PY
+    python3 "$SCRIPT_DIR/summarize-copilot.py" --out "$OUT_DIR" --model "$MODEL_ID"
 
     rm -f "$STATE_FILE" "$MARKER_FILE"
     cat <<MSG

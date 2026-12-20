@@ -700,6 +700,8 @@ def concurrency_suite(
             "server_status": status,
         }
         groups.append(group)
+        # Preserve evidence even when a later group fails or is interrupted.
+        write_json(out / "concurrency.json", {"suite": "concurrency-goodput", "slo": {"max_ttft_s": slo_ttft, "min_user_tg_tps": slo_tg}, "groups": groups})
         print(
             f"  {concurrency}x: aggregate={fmt(aggregate_tps)} tok/s, "
             f"p95 TTFT={fmt(group['p95_ttft_s'],2)}s, "
@@ -772,6 +774,7 @@ def main() -> int:
         "base_url": client.base_url,
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "thinking": "disabled for synthetic performance suites",
+        "valid": True,
     }
 
     if args.suite in {"all", "context"}:
@@ -812,6 +815,7 @@ def main() -> int:
             env_float("BENCH_SLO_MIN_TG_TPS", 30.0),
         )
         summary["concurrency"] = concurrency["groups"]
+        summary["valid"] = all(g["successful_requests"] == g["concurrency"] for g in concurrency["groups"])
 
     write_json(args.out / "benchmark-summary.json", summary)
     index = [
@@ -835,7 +839,9 @@ def main() -> int:
     ]
     (args.out / "benchmark-summary.md").write_text("\n".join(index) + "\n")
     print(f"\nResults written to: {args.out}")
-    return 0
+    if not summary["valid"]:
+        print("FAILED: one or more concurrency requests failed; inspect concurrency.json", file=sys.stderr)
+    return 0 if summary["valid"] else 1
 
 
 if __name__ == "__main__":

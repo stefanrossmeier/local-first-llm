@@ -1,0 +1,12 @@
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: MacBook Pro
+      Model Identifier: Mac16,7
+      Model Number: Z1FU000AWD/A
+      Chip: Apple M4 Pro
+      Total Number of Cores: 14 (10 Performance and 4 Efficiency)
+      Memory: 48 GB
+      System Firmware Version: 20457.61.4
+      OS Loader Version: 20457.61.4

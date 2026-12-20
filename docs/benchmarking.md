@@ -1,5 +1,8 @@
 # Benchmarking
 
+See the [model performance overview](../README.md#model-performance-overview)
+for all measured model/format configurations and links to their evidence.
+
 There are two different things worth benchmarking:
 
 1. **the model/server itself** (oMLX direct API), and
@@ -34,7 +37,7 @@ Running the same prompt twice also gives oMLX a chance to reuse its prefix/KV ca
 You can change the defaults with environment variables or `.env`:
 
 ```bash
-BENCH_REASONING_EFFORT=medium BENCH_MAX_TOKENS=2048 ./scripts/benchmark-api.sh 2
+BENCH_REASONING_EFFORT=low BENCH_MAX_TOKENS=2048 ./scripts/benchmark-api.sh 2
 ```
 
 ## 2. Copilot prompt-size benchmark
@@ -138,3 +141,9 @@ See:
 
 - [`qwen38-35b-a3b-distill-experiment.md`](qwen38-35b-a3b-distill-experiment.md) for the measured result.
 - [`inference-engineering.md`](inference-engineering.md) for metric definitions and the future optimization plan.
+
+## Qwen4 experiment
+
+See [Qwen4-35B-A3B](qwen4-35b-a3b-experiment.md) for the pinned 32K
+baseline/MTP comparison, scripted tool-and-repair tests, and actual VS Code
+measurements. API tool loops and editor captures have separate evidence.

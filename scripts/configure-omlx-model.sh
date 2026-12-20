@@ -13,6 +13,8 @@ export MODEL_ENABLE_THINKING="${MODEL_ENABLE_THINKING:-}"
 export MODEL_PRESERVE_THINKING="${MODEL_PRESERVE_THINKING:-}"
 export MODEL_THINKING_BUDGET_ENABLED="${MODEL_THINKING_BUDGET_ENABLED:-}"
 export MODEL_MTP_ENABLED="${MODEL_MTP_ENABLED:-}"
+export MODEL_TRUST_REMOTE_CODE="${MODEL_TRUST_REMOTE_CODE:-}"
+export MODEL_QWEN4_PLE_SSD_OFFLOAD="${MODEL_QWEN4_PLE_SSD_OFFLOAD:-}"
 export MODEL_QWEN35_ANE_PREFILL_ENABLED="${MODEL_QWEN35_ANE_PREFILL_ENABLED:-}"
 export MODEL_TURBOQUANT_KV_ENABLED="${MODEL_TURBOQUANT_KV_ENABLED:-}"
 export MODEL_QWEN35_OQ_A8_ENABLED="${MODEL_QWEN35_OQ_A8_ENABLED:-}"
@@ -61,6 +63,8 @@ set_if_env("MODEL_ENABLE_THINKING", "enable_thinking", parse_bool)
 set_if_env("MODEL_PRESERVE_THINKING", "preserve_thinking", parse_bool)
 set_if_env("MODEL_THINKING_BUDGET_ENABLED", "thinking_budget_enabled", parse_bool)
 set_if_env("MODEL_MTP_ENABLED", "mtp_enabled", parse_bool)
+set_if_env("MODEL_TRUST_REMOTE_CODE", "trust_remote_code", parse_bool)
+set_if_env("MODEL_QWEN4_PLE_SSD_OFFLOAD", "qwen4_ple_ssd_offload", parse_bool)
 set_if_env("MODEL_QWEN35_ANE_PREFILL_ENABLED", "qwen35_ane_prefill_enabled", parse_bool)
 set_if_env("MODEL_TURBOQUANT_KV_ENABLED", "turboquant_kv_enabled", parse_bool)
 set_if_env("MODEL_QWEN35_OQ_A8_ENABLED", "qwen35_oq_a8_enabled", parse_bool)

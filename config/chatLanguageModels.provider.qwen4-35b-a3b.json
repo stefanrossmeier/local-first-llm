@@ -1,0 +1,20 @@
+{
+  "name": "Local MLX - Qwen4 35B A3B",
+  "vendor": "customendpoint",
+  "apiType": "chat-completions",
+  "models": [
+    {
+      "id": "Qwen4-35B-A3B-oQ4e-mtp",
+      "name": "Qwen4 35B-A3B MLX",
+      "url": "http://127.0.0.1:8001/v1/chat/completions",
+      "toolCalling": true,
+      "vision": false,
+      "thinking": true,
+      "supportsReasoningEffort": ["low", "high", "xhigh"],
+      "reasoningEffortFormat": "chat-completions",
+      "maxInputTokens": 28672,
+      "maxOutputTokens": 4096,
+      "modelOptions": {"temperature": 0.2, "reasoning_effort": "low"}
+    }
+  ]
+}
