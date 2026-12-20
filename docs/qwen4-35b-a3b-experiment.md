@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B local experiment
 
+For normal use, see [Start and stop Qwen4 in VS Code](qwen4-quickstart.md).
+
 Qwen4 runs locally on the M4 Pro / 48 GB Mac with PLE SSD offload. At ~8K,
 baseline decode measured **46.5 tok/s** and native MTP **66.7 tok/s**. The
 included **Local Qwen4** agent completed real VS Code tasks in **31 s cold,
