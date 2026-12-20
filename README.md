@@ -15,6 +15,21 @@ The main performance lesson from this setup is simple:
 
 > Local coding-agent performance is not one number. Prompt prefill, token generation, prefix-cache reuse, context length, and concurrency all matter. For Copilot Chat specifically, repeated system/tool prefixes can dominate the experience, so prompt size and cache reuse matter as much as raw decode speed.
 
+## Start and stop Qwen4
+
+For the installed model, use the [short everyday-use guide](docs/qwen4-quickstart.md).
+From this repository folder:
+
+```bash
+./scripts/qwen4.sh start
+./scripts/qwen4.sh status
+./scripts/qwen4.sh stop
+```
+
+In VS Code choose **Local Qwen4 → Qwen4 35B-A3B MLX → Low**.
+The commands below under “Qwen4 experiment” reproduce the installation and
+benchmarks; they are not needed for a normal restart.
+
 ## Model performance overview
 
 All measured model/format configurations on the **M4 Pro / 48 GB** machine are
