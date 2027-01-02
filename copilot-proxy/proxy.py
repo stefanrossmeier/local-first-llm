@@ -10,6 +10,7 @@ from fastapi.responses import Response, StreamingResponse
 
 UPSTREAM = os.environ.get("COPILOT_PROXY_UPSTREAM", "http://127.0.0.1:8000").rstrip("/")
 LOG_DIR = Path(os.environ.get("COPILOT_PROXY_LOG_DIR", str(Path(__file__).resolve().parents[1] / "logs" / "proxy")))
+EXPECTED_TEXT = os.environ.get("COPILOT_PROXY_EXPECTED_TEXT", "")
 LOG_RAW = os.environ.get("COPILOT_PROXY_LOG_RAW", "0").lower() in {"1", "true", "yes", "on"}
 PREVIEW_CHARS = max(0, int(os.environ.get("COPILOT_PROXY_PREVIEW_CHARS", "0")))
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -70,6 +71,8 @@ def _response_metrics_from_json(data):
     usage = data.get("usage")
     if isinstance(usage, dict):
         metrics["usage"] = usage
+    if isinstance(data.get("timings"), dict):
+        metrics["timings"] = data["timings"]
     choices = data.get("choices") or []
     for choice in choices:
         if isinstance(choice, dict) and choice.get("finish_reason"):
@@ -92,11 +95,17 @@ def _update_stream_metrics(event_text, state, started):
         usage = data.get("usage")
         if isinstance(usage, dict):
             state["usage"] = usage
+        if isinstance(data.get("timings"), dict):
+            state["timings"] = data["timings"]
 
         for choice in data.get("choices", []) or []:
             if choice.get("finish_reason"):
                 state["finish_reason"] = choice["finish_reason"]
             delta = choice.get("delta", {}) or {}
+            if EXPECTED_TEXT and delta.get("content") and state.get("_match_text", "") is not None:
+                candidate = state.get("_match_text", "") + delta["content"]
+                # Retain only a bounded candidate in memory. Persist a boolean match.
+                state["_match_text"] = candidate if len(candidate) <= len(EXPECTED_TEXT) + 32 else None
             visible = delta.get("content") or delta.get("reasoning_content") or delta.get("tool_calls")
             if visible and state.get("first_visible_s") is None:
                 state["first_visible_s"] = time.perf_counter() - started
@@ -179,7 +188,7 @@ async def proxy(path: str, request: Request):
         async def iterator():
             state = {"first_visible_s": None, "first_content_s": None,
                      "first_reasoning_s": None, "first_tool_call_s": None,
-                     "finish_reason": None, "usage": None}
+                     "finish_reason": None, "usage": None, "_match_text": ""}
             parse_buffer = b""
             try:
                 async for chunk in upstream.aiter_bytes():
@@ -199,6 +208,9 @@ async def proxy(path: str, request: Request):
                     _update_stream_metrics(parse_buffer.decode("utf-8", errors="replace"), state, started)
             finally:
                 summary = dict(base_summary)
+                candidate = state.pop("_match_text")
+                if EXPECTED_TEXT:
+                    state["exact_text_match"] = (candidate or "").strip() == EXPECTED_TEXT
                 summary.update(state)
                 summary["wall_s"] = time.perf_counter() - started
                 _write_response_summary(response_path, summary)

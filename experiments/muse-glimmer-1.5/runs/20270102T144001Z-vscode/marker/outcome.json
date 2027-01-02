@@ -1,0 +1,11 @@
+{
+  "task": "marker",
+  "ui_outcome": "failed",
+  "ui_elapsed_s": 101.643,
+  "ui_elapsed_scope": "Time from submitting the prompt until chat finishes, timed in the editor",
+  "observed_model_calls": 1,
+  "completed_model_calls": 0,
+  "received_tool_result": false,
+  "marker_correct": false,
+  "passed": false
+}

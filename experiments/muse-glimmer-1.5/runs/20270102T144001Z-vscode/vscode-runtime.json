@@ -1,0 +1,8 @@
+{
+  "version": "1.151.1",
+  "copilot_version": "0.79.0",
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "vendor": "customendpoint",
+  "chat_target": "Local",
+  "chat_agent": "Local Muse"
+}

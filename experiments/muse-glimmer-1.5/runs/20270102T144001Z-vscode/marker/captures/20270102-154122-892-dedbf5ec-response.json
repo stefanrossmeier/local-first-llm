@@ -1,0 +1,19 @@
+{
+  "path": "/v1/chat/completions",
+  "status_code": 200,
+  "content_type": "text/event-stream",
+  "stream": true,
+  "first_visible_s": null,
+  "first_content_s": null,
+  "first_reasoning_s": null,
+  "first_tool_call_s": null,
+  "finish_reason": null,
+  "usage": null,
+  "stream_error": {
+    "code": 503,
+    "message": "server is shutting down",
+    "type": "unavailable_error"
+  },
+  "exact_text_match": false,
+  "wall_s": 93.36956304201158
+}

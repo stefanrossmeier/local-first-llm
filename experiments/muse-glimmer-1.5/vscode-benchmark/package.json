@@ -1,0 +1,10 @@
+{
+  "name": "muse-editor-benchmark",
+  "displayName": "Muse Editor Benchmark",
+  "publisher": "local-first-llm",
+  "version": "0.1.0",
+  "engines": {"vscode": "^1.151.0"},
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {"untrustedWorkspaces": {"supported": false}}
+}
