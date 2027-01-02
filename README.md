@@ -2,11 +2,12 @@
 
 Run a strong local coding LLM on Apple Silicon and use it from VS Code GitHub Copilot Chat through an OpenAI-compatible endpoint.
 
-This repository documents three local Apple-Silicon paths:
+This repository documents these local Apple Silicon setups:
 
 - **Qwen4-35B-A3B oQ4e MLX** (`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`) with pinned baseline/MTP profiles, tool tests, and measured VS Code integration
 - **Qwen3.8-27B 4-bit MLX** (`mlx-community/Qwen3.8-27B-4bit`) as the original dense quality baseline
 - **Qwen3.8-35B-A3B-Distill 4-bit MLX** (`nvythong/Qwen3.8-35B-A3B-Distill-mlx-4Bit`) as the fast sparse-MoE baseline
+- **Muse Glimmer 1.5 30B INT4 GGUF** with llama.cpp, Metal, and DFlash-2 in a [separate experiment](docs/muse-glimmer-1-5-experiment.md)
 - **oMLX** for Apple-Silicon inference, continuous batching, and persistent prefix/KV caching
 - **VS Code Custom Endpoint / Copilot Chat** for the coding UI
 - an optional **inspection proxy** that shows how much context and how many tool schemas Copilot actually sends
@@ -44,6 +45,8 @@ this is an experiment inventory, not a controlled quality or speed ranking.
 | Qwen3.8-35B-A3B-Distill MLX 4-bit | oMLX 0.7.0, Oct 2026 | 83.14 TG at ~8K² | 932.2 | Yes | [Distill report](docs/qwen38-35b-a3b-distill-experiment.md) |
 | **Qwen4-35B-A3B oQ4e, PLE SSD, MTP off** | **oMLX 0.8.7, Dec 2026** | 46.5 TG at ~8K² | 392.7 | MTP profile tested below | [Qwen4 report](docs/qwen4-35b-a3b-experiment.md) |
 | **Qwen4-35B-A3B oQ4e, PLE SSD, MTP on** | **oMLX 0.8.7, Dec 2026** | 66.7 TG at ~8K² | 373.7 | Yes: focused agent; default Agent failed | [Qwen4 report](docs/qwen4-35b-a3b-experiment.md) |
+| **Muse Glimmer 1.5 30B INT4, DFlash-2 off** | **llama.cpp v1.3.0 source, Jan 2027** | 15.46 TG at 8K³ | 122.08 | DFlash-2 profile tested below | [Muse report](docs/muse-glimmer-1-5-experiment.md#measured-api-results) |
+| **Muse Glimmer 1.5 30B INT4, DFlash-2 on** | **llama.cpp v1.3.0 source, Jan 2027** | 16.55 TG at 8K³ | 107.87 | Yes, 3/3 tasks | [Muse report](docs/muse-glimmer-1-5-experiment.md#measured-vs-code-results) |
 
 ¹ Dense MLX: median of three **79-prompt-token / 256-output-token wall-time**
 samples; this includes prefill. It is not a measured 8K decode rate.
@@ -52,6 +55,9 @@ Qwen4 uses the same inference harness; its larger checkpoint needs PLE SSD
 mapping on this Mac. Model architecture, OS and runtime differences still apply.
 The GGUF figures are retained historical summaries; full run metadata was not
 preserved. No broad coding-quality ranking is established by these speed tests.
+
+³ Muse rows show median results for two exact 8,192-token native llama.cpp
+requests with 128 generated tokens each.
 
 Qwen3-Coder-30B-A3B appears in the [llmfit](llmfit/) and [whichllm](whichllm/)
 fit studies but has **no local performance measurement** in this repository.
@@ -69,6 +75,7 @@ not interchangeable**.
 | Qwen3.8-35B-A3B-Distill | ~23K / 55 tools | Model TTFT | 31.51 s | 4.99 s with 20,480 cached tokens |
 | Qwen4 MTP, normal Agent | ~27.5K / 27 tools | UI task duration | **Failed:** compaction/reread loop; cancelled at 2m42s | No successful task result |
 | **Qwen4 MTP, Local Qwen4 agent** | **~9.7K / 11 tools** | **UI task duration (rounded)** | **31 s**, correct marker | **8 s** code review; **9 s** new-chat marker |
+| **Muse Glimmer 1.5 INT4, DFlash-2, Local Muse** | **21.7K / 67 tools** | **VS Code task elapsed** | **222.99 s**, correct marker | **130.07 s** repair; **220.63 s** fresh-chat marker |
 
 The Qwen4 editor correction also passed all six fixture checks. See the
 [Qwen4 report](docs/qwen4-35b-a3b-experiment.md#actual-vs-code-results),
@@ -76,6 +83,20 @@ The Qwen4 editor correction also passed all six fixture checks. See the
 [distill capture](docs/qwen38-35b-a3b-distill-experiment.md). The Qwen4 focused
 agent is included and installable; use it to avoid the observed default-Agent
 context problem on this 32K local profile.
+
+## Muse Glimmer 1.5 experiment
+
+The [Muse Glimmer 1.5 report](docs/muse-glimmer-1-5-experiment.md) covers the
+official INT4 checkpoint and the Local Muse provider in VS Code. It explains
+[why the experiment uses DFlash-2](docs/muse-glimmer-1-5-experiment.md#why-dflash-2-is-used)
+and measures its effect on prefill, decode, and tool use.
+
+```bash
+./experiments/muse-glimmer-1.5/muse.sh setup
+./experiments/muse-glimmer-1.5/muse.sh bench
+./experiments/muse-glimmer-1.5/muse.sh start
+./experiments/muse-glimmer-1.5/muse.sh editor install
+```
 
 ## Qwen4 experiment
 

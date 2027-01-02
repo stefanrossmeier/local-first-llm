@@ -1,0 +1,7 @@
+{
+  "outcome": "failed",
+  "ui_seconds": 101.643,
+  "ended_unix_s": 1798900976.48,
+  "needs_confirmation": false,
+  "error": "Sorry, your request failed. Please try again.\n\nClient Request Id: 484e3e0d-320d-4868-a9f2-c6c34389991d\n\nReason: {\"code\":503,\"message\":\"server is shutting down\",\"type\":\"unavailable_error\"}: Error: {\"code\":503,\"message\":\"server is shutting down\",\"type\":\"unavailable_error\"}\n\tat Zj._provideLanguageModelResponse (/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/dist/extension.js:1628:16603)\n\tat process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\tat async Zj.provideLanguageModelResponse (/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/dist/extension.js:1628:17815)"
+}

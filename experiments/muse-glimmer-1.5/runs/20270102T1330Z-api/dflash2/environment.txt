@@ -1,0 +1,8 @@
+2027-01-02T14:03:10Z
+Apple M4 Pro
+51539607552
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+arm64
+vm.swapusage: total = 2048.00M  used = 937.31M  free = 1110.69M  (encrypted)

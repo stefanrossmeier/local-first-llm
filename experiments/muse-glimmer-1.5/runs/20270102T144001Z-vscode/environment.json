@@ -1,0 +1,11 @@
+{
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "endpoint": "http://127.0.0.1:8016/v1/chat/completions",
+  "profile": "dflash2",
+  "vscode_version": [
+    "1.151.1",
+    "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+    "arm64"
+  ],
+  "fixture": "experiments/qwen4-35b-a3b/fixture"
+}

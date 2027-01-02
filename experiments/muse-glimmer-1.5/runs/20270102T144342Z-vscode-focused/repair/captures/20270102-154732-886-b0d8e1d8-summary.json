@@ -1,0 +1,49 @@
+{
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "stream": true,
+  "max_tokens": null,
+  "temperature": null,
+  "message_count": 7,
+  "tool_count": 20,
+  "messages": [
+    {
+      "index": 0,
+      "role": "system",
+      "chars": 19102
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "chars": 532
+    },
+    {
+      "index": 2,
+      "role": "user",
+      "chars": 773
+    },
+    {
+      "index": 3,
+      "role": "assistant",
+      "chars": 43
+    },
+    {
+      "index": 4,
+      "role": "tool",
+      "chars": 443
+    },
+    {
+      "index": 5,
+      "role": "assistant",
+      "chars": 21
+    },
+    {
+      "index": 6,
+      "role": "user",
+      "chars": 907
+    }
+  ],
+  "tools_chars": 23163,
+  "reasoning_effort": "medium",
+  "path": "/v1/chat/completions",
+  "workload": "unlabeled-client"
+}

@@ -1,0 +1,53 @@
+0.01.763.479 I common_speculative_init_result: loading draft model '~/llm/muse-glimmer-1.5/models/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.02.906.567 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.906.906 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.02.906.908 I common_speculative_impl_draft_dflash: - n_max=7, n_min=0, p_min=0.00
+0.02.906.908 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5
+0.09.149.844 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (  111 accepted /   111 generated), mean len =  7.94
+0.24.744.024 I slot print_timing: id  0 | task 19 | draft acceptance = 0.31047 (   86 accepted /   277 generated), mean len =  3.10
+0.38.341.034 I slot print_timing: id  0 | task 64 | draft acceptance = 0.51295 (   99 accepted /   193 generated), mean len =  4.54
+1.21.863.975 I slot print_timing: id  0 | task 96 | draft acceptance = 0.34749 (   90 accepted /   259 generated), mean len =  3.43
+2.02.297.296 I slot print_timing: id  0 | task 138 | draft acceptance = 0.95652 (  110 accepted /   115 generated), mean len =  7.47
+3.26.096.756 I slot print_timing: id  0 | task 160 | draft acceptance = 0.25000 (   79 accepted /   316 generated), mean len =  2.68
+4.49.542.550 I slot print_timing: id  0 | task 215 | draft acceptance = 0.25890 (   80 accepted /   309 generated), mean len =  2.74
+7.33.241.959 I slot print_timing: id  0 | task 269 | draft acceptance = 0.23214 (   78 accepted /   336 generated), mean len =  2.59
+10.16.256.197 I slot print_timing: id  0 | task 329 | draft acceptance = 0.34496 (   89 accepted /   258 generated), mean len =  3.34
+15.08.247.076 I slot print_timing: id  0 | task 378 | draft acceptance = 0.48756 (   98 accepted /   201 generated), mean len =  4.38
+20.00.163.085 I slot print_timing: id  0 | task 424 | draft acceptance = 0.48756 (   98 accepted /   201 generated), mean len =  4.38
+30.16.475.699 I slot print_timing: id  0 | task 470 | draft acceptance = 0.80451 (  107 accepted /   133 generated), mean len =  6.63
+30.19.670.928 I slot print_timing: id  0 | task 497 | draft acceptance = 0.90083 (  109 accepted /   121 generated), mean len =  7.06
+31.33.832.839 I slot print_timing: id  0 | task 518 | draft acceptance = 0.79851 (  107 accepted /   134 generated), mean len =  6.35
+31.37.020.426 I slot print_timing: id  0 | task 545 | draft acceptance = 0.90083 (  109 accepted /   121 generated), mean len =  7.06
+32.14.750.405 I slot print_timing: id  1 | task 566 | draft acceptance = 0.95652 (  110 accepted /   115 generated), mean len =  7.47
+33.28.917.654 I slot print_timing: id  0 | task 588 | draft acceptance = 0.95652 (  110 accepted /   115 generated), mean len =  7.47
+33.29.230.215 I slot print_timing: id  1 | task 589 | draft acceptance = 0.95652 (  110 accepted /   115 generated), mean len =  7.47
+33.38.293.663 I slot print_timing: id  0 | task 613 | draft acceptance = 0.91667 (   77 accepted /    84 generated), mean len =  7.42
+33.41.683.508 I slot print_timing: id  0 | task 630 | draft acceptance = 0.77778 (   49 accepted /    63 generated), mean len =  6.44
+33.50.930.775 I slot print_timing: id  1 | task 642 | draft acceptance = 0.83516 (   76 accepted /    91 generated), mean len =  6.85
+33.54.306.684 I slot print_timing: id  1 | task 660 | draft acceptance = 0.77778 (   49 accepted /    63 generated), mean len =  6.44
+34.03.236.299 I slot print_timing: id  0 | task 672 | draft acceptance = 0.91667 (   77 accepted /    84 generated), mean len =  7.42
+34.06.605.436 I slot print_timing: id  0 | task 689 | draft acceptance = 0.77778 (   49 accepted /    63 generated), mean len =  6.44
+34.17.926.531 I slot print_timing: id  1 | task 701 | draft acceptance = 0.75824 (  138 accepted /   182 generated), mean len =  6.31
+34.27.392.036 I slot print_timing: id  1 | task 732 | draft acceptance = 0.62245 (  183 accepted /   294 generated), mean len =  5.36
+34.30.456.315 I slot print_timing: id  1 | task 777 | draft acceptance = 0.60317 (   38 accepted /    63 generated), mean len =  5.22
+34.41.740.994 I slot print_timing: id  0 | task 789 | draft acceptance = 0.75824 (  138 accepted /   182 generated), mean len =  6.31
+34.51.235.808 I slot print_timing: id  0 | task 820 | draft acceptance = 0.62245 (  183 accepted /   294 generated), mean len =  5.36
+34.54.282.745 I slot print_timing: id  0 | task 865 | draft acceptance = 0.60317 (   38 accepted /    63 generated), mean len =  5.22
+35.05.508.486 I slot print_timing: id  1 | task 877 | draft acceptance = 0.75824 (  138 accepted /   182 generated), mean len =  6.31
+35.14.634.571 I slot print_timing: id  1 | task 908 | draft acceptance = 0.64286 (  180 accepted /   280 generated), mean len =  5.50
+35.17.661.598 I slot print_timing: id  1 | task 951 | draft acceptance = 0.60317 (   38 accepted /    63 generated), mean len =  5.22
+35.26.727.018 I slot print_timing: id  0 | task 963 | draft acceptance = 0.75824 (   69 accepted /    91 generated), mean len =  6.31
+35.29.208.474 I slot print_timing: id  0 | task 981 | draft acceptance = 1.00000 (   21 accepted /    21 generated), mean len =  8.00
+35.38.282.813 I slot print_timing: id  1 | task 987 | draft acceptance = 0.75824 (   69 accepted /    91 generated), mean len =  6.31
+35.40.753.349 I slot print_timing: id  1 | task 1005 | draft acceptance = 1.00000 (   21 accepted /    21 generated), mean len =  8.00
+35.49.740.250 I slot print_timing: id  0 | task 1011 | draft acceptance = 0.70238 (   59 accepted /    84 generated), mean len =  5.92
+35.52.252.963 I slot print_timing: id  0 | task 1028 | draft acceptance = 1.00000 (   21 accepted /    21 generated), mean len =  8.00
+36.02.504.368 I slot print_timing: id  1 | task 1034 | draft acceptance = 0.84211 (  112 accepted /   133 generated), mean len =  6.89
+36.08.801.332 I slot print_timing: id  1 | task 1058 | draft acceptance = 0.78912 (  116 accepted /   147 generated), mean len =  6.52
+36.12.567.555 I slot print_timing: id  1 | task 1082 | draft acceptance = 0.41667 (   35 accepted /    84 generated), mean len =  3.92
+36.22.832.980 I slot print_timing: id  0 | task 1097 | draft acceptance = 0.84211 (  112 accepted /   133 generated), mean len =  6.89
+36.29.314.324 I slot print_timing: id  0 | task 1121 | draft acceptance = 0.74026 (  114 accepted /   154 generated), mean len =  6.18
+36.32.942.865 I slot print_timing: id  0 | task 1146 | draft acceptance = 0.45455 (   35 accepted /    77 generated), mean len =  4.18
+36.43.313.097 I slot print_timing: id  1 | task 1160 | draft acceptance = 0.84211 (  112 accepted /   133 generated), mean len =  6.89
+36.49.687.112 I slot print_timing: id  1 | task 1184 | draft acceptance = 0.78231 (  115 accepted /   147 generated), mean len =  6.48
+36.53.329.910 I slot print_timing: id  1 | task 1208 | draft acceptance = 0.48052 (   37 accepted /    77 generated), mean len =  4.36

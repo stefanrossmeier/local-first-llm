@@ -18,6 +18,7 @@ def summarize(out, model):
         res = json.loads(response_path.read_text()) if response_path.exists() else {}
         usage = res.get('usage') or {}
         details = usage.get('prompt_tokens_details') or {}
+        timings = res.get('timings') or {}
         valid = res.get('status_code') == 200 and bool(res.get('finish_reason')) and not res.get('stream_error')
         rows.append({
             'stem': stem, 'model': model, 'valid': valid,
@@ -32,9 +33,10 @@ def summarize(out, model):
             'proxy_first_reasoning_s': res.get('first_reasoning_s'),
             'proxy_first_tool_call_s': res.get('first_tool_call_s'),
             'prompt_tokens': usage.get('prompt_tokens'), 'completion_tokens': usage.get('completion_tokens'),
-            'cached_tokens': details.get('cached_tokens'),
+            'cached_tokens': details.get('cached_tokens', timings.get('cache_n')),
             'ttft_s': usage.get('time_to_first_token'),
-            'pp_tps': usage.get('prompt_tokens_per_second'), 'tg_tps': usage.get('generation_tokens_per_second'),
+            'pp_tps': usage.get('prompt_tokens_per_second', timings.get('prompt_per_second')),
+            'tg_tps': usage.get('generation_tokens_per_second', timings.get('predicted_per_second')),
         })
     # "Unlabeled" identifies client traffic, not a proof of origin. Run editor
     # captures with no other API clients; record the actual UI task in notes.md.
@@ -53,10 +55,10 @@ def main():
     def f(v):
         return '—' if v is None else f'{v:.2f}' if isinstance(v, float) else str(v)
     lines = ['# VS Code Copilot measurement', '', data['timing_scope'], '',
-             '| Request | Valid | Tools | Prompt | Cached | TTFT | First content delta | First tool | Wall |',
-             '|---|---|---:|---:|---:|---:|---:|---:|---:|']
+             '| Request | Valid | Tools | Prompt | Cached | Provider TTFT | Proxy first event | First content delta | First tool | Wall |',
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for i, row in enumerate(data['requests'], 1):
-        lines.append(f"| {i} | {row['valid']} | {row['tool_count']} | {f(row['prompt_tokens'])} | {f(row['cached_tokens'])} | {f(row['ttft_s'])} | {f(row['proxy_first_content_s'])} | {f(row['proxy_first_tool_call_s'])} | {f(row['wall_s'])} |")
+        lines.append(f"| {i} | {row['valid']} | {row['tool_count']} | {f(row['prompt_tokens'])} | {f(row['cached_tokens'])} | {f(row['ttft_s'])} | {f(row['proxy_first_event_s'])} | {f(row['proxy_first_content_s'])} | {f(row['proxy_first_tool_call_s'])} | {f(row['wall_s'])} |")
     lines += ['', f"Valid completed calls: {data['valid_request_count']}/{data['request_count']}. Excluded other-model/scripted calls: {data['excluded_requests']}.", '', 'All times are seconds. First content delta excludes reasoning/tool deltas and may contain internal compaction summaries. Cache counts come from provider usage. Tool-result messages and decode rates remain in JSON.', '']
     (args.out / 'copilot-summary.md').write_text('\n'.join(lines))
     return 0 if data['request_count'] and data['valid_request_count'] == data['request_count'] else 1

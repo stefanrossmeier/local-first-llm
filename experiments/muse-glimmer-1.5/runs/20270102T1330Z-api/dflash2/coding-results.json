@@ -1,0 +1,813 @@
+{
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "base_url": "http://127.0.0.1:8015",
+  "measurement": "scripted public-fixture API tool loops; not VS Code UI",
+  "runs": [
+    {
+      "task": "marker",
+      "effort": "none",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 8.958273875,
+          "first_event_s": 7.315839250000001,
+          "first_answer_content_s": 7.905240833000001,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 799,
+            "total_tokens": 889,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 3.388410083,
+          "first_event_s": 2.169591917,
+          "first_answer_content_s": 3.2332035,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 1002,
+            "total_tokens": 1061,
+            "prompt_tokens_details": {
+              "cached_tokens": 794
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 12.347357042,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "none",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 9.246829541999999,
+          "first_event_s": 7.442263833,
+          "first_answer_content_s": 8.179669417000001,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 796,
+            "total_tokens": 886,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 3.3747800419999976,
+          "first_event_s": 2.163012792,
+          "first_answer_content_s": 3.2261877089999977,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 999,
+            "total_tokens": 1058,
+            "prompt_tokens_details": {
+              "cached_tokens": 791
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 12.622709833,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "none",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 8.929277499999998,
+          "first_event_s": 7.266221292000004,
+          "first_answer_content_s": 7.863530707999999,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 797,
+            "total_tokens": 887,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 3.368819916999996,
+          "first_event_s": 2.1633419579999966,
+          "first_answer_content_s": 3.220706541999995,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 1000,
+            "total_tokens": 1059,
+            "prompt_tokens_details": {
+              "cached_tokens": 792
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 12.298374958000004,
+      "first_fix_passed": null
+    },
+    {
+      "task": "repair",
+      "effort": "none",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 11.320680375000002,
+          "first_event_s": 7.587935083000005,
+          "first_answer_content_s": 8.473743042000002,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 817,
+            "total_tokens": 982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 9.4649195,
+          "first_event_s": 3.255962375000003,
+          "first_answer_content_s": 7.054129625000002,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 225,
+            "prompt_tokens": 1139,
+            "total_tokens": 1364,
+            "prompt_tokens_details": {
+              "cached_tokens": 812
+            }
+          }
+        },
+        {
+          "wall_s": 2.8787947090000046,
+          "first_event_s": 1.6779103750000033,
+          "first_answer_content_s": 2.1263703340000006,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 1285,
+            "total_tokens": 1333,
+            "prompt_tokens_details": {
+              "cached_tokens": 1134
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order using `list(dict.fromkeys(values))`, without mutating the input. All 6 tests passed.",
+      "wall_s": 23.850566541999996,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "none",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 11.284035791999997,
+          "first_event_s": 7.510811167,
+          "first_answer_content_s": 8.402629916999999,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 816,
+            "total_tokens": 981,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 9.493678042000013,
+          "first_event_s": 3.316364584000013,
+          "first_answer_content_s": 7.068750625000007,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 225,
+            "prompt_tokens": 1138,
+            "total_tokens": 1363,
+            "prompt_tokens_details": {
+              "cached_tokens": 811
+            }
+          }
+        },
+        {
+          "wall_s": 2.8838693329999927,
+          "first_event_s": 1.682130916999995,
+          "first_answer_content_s": 2.132074916999997,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 1284,
+            "total_tokens": 1332,
+            "prompt_tokens_details": {
+              "cached_tokens": 1133
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order using `list(dict.fromkeys(values))`, without mutating the input. All 6 tests passed.",
+      "wall_s": 23.825933041999996,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "none",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 11.225004334000005,
+          "first_event_s": 7.487067625000009,
+          "first_answer_content_s": 8.381149292000003,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 814,
+            "total_tokens": 979,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 9.12500829199999,
+          "first_event_s": 3.2382259999999974,
+          "first_answer_content_s": 6.5499111669999905,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 220,
+            "prompt_tokens": 1136,
+            "total_tokens": 1356,
+            "prompt_tokens_details": {
+              "cached_tokens": 809
+            }
+          }
+        },
+        {
+          "wall_s": 2.872879042000008,
+          "first_event_s": 1.6621317090000076,
+          "first_answer_content_s": 2.124562124999997,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 1282,
+            "total_tokens": 1330,
+            "prompt_tokens_details": {
+              "cached_tokens": 1131
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return list(dict.fromkeys(values))"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order using `list(dict.fromkeys(values))`, without mutating the input. All 6 tests passed.",
+      "wall_s": 23.378280208000007,
+      "first_fix_passed": true
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 9.064675833999999,
+          "first_event_s": 7.261947167000002,
+          "first_answer_content_s": 7.8684261669999955,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 792,
+            "total_tokens": 875,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 2.4810757919999986,
+          "first_event_s": 2.182732291999997,
+          "first_answer_content_s": 2.333350166999992,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 995,
+            "total_tokens": 1020,
+            "prompt_tokens_details": {
+              "cached_tokens": 787
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 11.546313874999996,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 9.073548375000001,
+          "first_event_s": 7.265741375000005,
+          "first_answer_content_s": 7.860950333000005,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 796,
+            "total_tokens": 879,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 2.4705054169999983,
+          "first_event_s": 2.1662544999999795,
+          "first_answer_content_s": 2.318116458999981,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 999,
+            "total_tokens": 1024,
+            "prompt_tokens_details": {
+              "cached_tokens": 791
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 11.544337625000011,
+      "first_fix_passed": null
+    },
+    {
+      "task": "marker",
+      "effort": "low",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 8.986065542000006,
+          "first_event_s": 7.327645292,
+          "first_answer_content_s": 7.623230833000008,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 799,
+            "total_tokens": 871,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 2.512607624999987,
+          "first_event_s": 2.2120097920000035,
+          "first_answer_content_s": 2.359522666999993,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 1002,
+            "total_tokens": 1027,
+            "prompt_tokens_details": {
+              "cached_tokens": 794
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "LOCAL-QWEN4-READY-731",
+      "wall_s": 11.498938999999979,
+      "first_fix_passed": null
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 1,
+      "requests": [
+        {
+          "wall_s": 10.250335208000024,
+          "first_event_s": 7.540318083000017,
+          "first_answer_content_s": 7.68790979100001,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 819,
+            "total_tokens": 951,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 6.295679707999994,
+          "first_event_s": 3.280833374999986,
+          "first_answer_content_s": 3.727202500000004,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 137,
+            "prompt_tokens": 1141,
+            "total_tokens": 1278,
+            "prompt_tokens_details": {
+              "cached_tokens": 814
+            }
+          }
+        },
+        {
+          "wall_s": 3.5934396249999736,
+          "first_event_s": 1.927311082999978,
+          "first_answer_content_s": 2.235704499999997,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 1304,
+            "total_tokens": 1352,
+            "prompt_tokens_details": {
+              "cached_tokens": 1136
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    seen = set()\n    result = []\n    for v in values:\n        if v not in seen:\n            seen.add(v)\n            result.append(v)\n    return result"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order (using a `seen` set) instead of sorting, without mutating input. All 6 tests passed.",
+      "wall_s": 20.313559249999997,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 2,
+      "requests": [
+        {
+          "wall_s": 10.264618417000008,
+          "first_event_s": 7.574398917000025,
+          "first_answer_content_s": 7.727182708000015,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 816,
+            "total_tokens": 948,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 6.481175208999986,
+          "first_event_s": 3.3041478339999912,
+          "first_answer_content_s": 3.7642682089999937,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 136,
+            "prompt_tokens": 1138,
+            "total_tokens": 1274,
+            "prompt_tokens_details": {
+              "cached_tokens": 811
+            }
+          }
+        },
+        {
+          "wall_s": 3.4646357919999957,
+          "first_event_s": 1.9293683749999957,
+          "first_answer_content_s": 2.0827198329999987,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1300,
+            "total_tokens": 1347,
+            "prompt_tokens_details": {
+              "cached_tokens": 1133
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    seen = set()\n    result = []\n    for v in values:\n        if v not in seen:\n            seen.add(v)\n            result.append(v)\n    return result"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order (using a `seen` set) instead of sorting, without mutating input. All 6 tests passed.",
+      "wall_s": 20.374614417000004,
+      "first_fix_passed": true
+    },
+    {
+      "task": "repair",
+      "effort": "low",
+      "repeat": 3,
+      "requests": [
+        {
+          "wall_s": 10.369222541999989,
+          "first_event_s": 7.658828957999987,
+          "first_answer_content_s": 7.812217957999991,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 132,
+            "prompt_tokens": 821,
+            "total_tokens": 953,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "wall_s": 6.373757584000003,
+          "first_event_s": 3.3496796670000037,
+          "first_answer_content_s": 3.814768834000006,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "completion_tokens": 137,
+            "prompt_tokens": 1143,
+            "total_tokens": 1280,
+            "prompt_tokens_details": {
+              "cached_tokens": 816
+            }
+          }
+        },
+        {
+          "wall_s": 3.4787027919999787,
+          "first_event_s": 1.95082124999999,
+          "first_answer_content_s": 2.251865084000002,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 1306,
+            "total_tokens": 1355,
+            "prompt_tokens_details": {
+              "cached_tokens": 1138
+            }
+          }
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "README.md"
+          },
+          "result": {
+            "content": "# Qwen4 editor benchmark fixture\n\nThe release marker is: LOCAL-QWEN4-READY-731\n\n`src/normalize.py` must remove duplicate integers, preserving their first\noccurrence order. It must handle empty input and leave the input unchanged.\nFor example, `[3, 1, 3, 2, 1]` must become `[3, 1, 2]`.\n\nThe implementation currently sorts the values, which violates that contract.\nThis tiny public fixture is the only workspace needed for the editor benchmark.\n"
+          }
+        },
+        {
+          "name": "read_file",
+          "arguments": {
+            "path": "src/normalize.py"
+          },
+          "result": {
+            "content": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    return sorted(set(values))\n"
+          }
+        },
+        {
+          "name": "submit_fix",
+          "arguments": {
+            "code": "def unique_in_order(values):\n    \"\"\"Return unique integers in first-occurrence order without mutating input.\"\"\"\n    seen = set()\n    result = []\n    for value in values:\n        if value not in seen:\n            seen.add(value)\n            result.append(value)\n    return result"
+          },
+          "result": {
+            "passed": true,
+            "tests_passed": 6,
+            "tests_total": 6
+          }
+        }
+      ],
+      "passed": true,
+      "final_answer": "Fixed `unique_in_order` to preserve first-occurrence order (using a `seen` set) instead of sorting, without mutating the input. All 6 tests passed.",
+      "wall_s": 20.386206583000018,
+      "first_fix_passed": true
+    }
+  ],
+  "measurement_complete": true,
+  "all_tasks_passed": true
+}

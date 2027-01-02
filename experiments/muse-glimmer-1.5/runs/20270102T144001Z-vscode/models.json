@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "name": "Muse-Glimmer-1.5-30B-INT4",
+      "model": "Muse-Glimmer-1.5-30B-INT4",
+      "modified_at": "",
+      "size": "",
+      "digest": "",
+      "type": "model",
+      "description": "",
+      "tags": [
+        ""
+      ],
+      "capabilities": [
+        "completion"
+      ],
+      "parameters": "",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "",
+        "families": [
+          ""
+        ],
+        "parameter_size": "",
+        "quantization_level": ""
+      }
+    }
+  ],
+  "object": "list",
+  "data": [
+    {
+      "id": "Muse-Glimmer-1.5-30B-INT4",
+      "aliases": [
+        "Muse-Glimmer-1.5-30B-INT4"
+      ],
+      "tags": [],
+      "object": "model",
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "created": 1798900806,
+      "owned_by": "llamacpp",
+      "meta": {
+        "vocab_type": 2,
+        "n_vocab": 202048,
+        "n_ctx": 32768,
+        "n_ctx_train": 1048576,
+        "n_embd": 6656,
+        "n_params": 27854794240,
+        "size": 15673149440,
+        "ftype": "Q4_K - Small"
+      }
+    }
+  ]
+}

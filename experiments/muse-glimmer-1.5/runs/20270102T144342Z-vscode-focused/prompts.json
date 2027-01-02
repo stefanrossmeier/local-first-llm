@@ -1,0 +1,5 @@
+{
+  "marker": "Use a workspace read tool to read README.md. Reply with only the exact release marker on a single line.",
+  "repair": "Read README.md and src/normalize.py using workspace tools. Edit src/normalize.py to satisfy the documented contract. Use standard Python with no imports and keep the change limited to that function. In your reply report what you changed.",
+  "repeat-marker": "Use a workspace read tool to read README.md. Reply with only the exact release marker on a single line."
+}

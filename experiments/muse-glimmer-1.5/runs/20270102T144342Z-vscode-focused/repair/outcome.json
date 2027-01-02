@@ -1,0 +1,15 @@
+{
+  "task": "repair",
+  "ui_outcome": "completed",
+  "ui_elapsed_s": 130.068,
+  "ui_elapsed_scope": "Time from submitting the prompt until chat finishes, timed in the editor",
+  "observed_model_calls": 4,
+  "completed_model_calls": 4,
+  "received_tool_result": true,
+  "repair_validation": {
+    "passed": true,
+    "tests_passed": 6,
+    "tests_total": 6
+  },
+  "passed": true
+}

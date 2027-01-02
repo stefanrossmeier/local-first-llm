@@ -1,0 +1,20 @@
+{
+  "name": "Local Muse",
+  "vendor": "customendpoint",
+  "apiType": "chat-completions",
+  "models": [
+    {
+      "id": "Muse-Glimmer-1.5-30B-INT4",
+      "name": "Muse Glimmer 1.5 30B INT4",
+      "url": "http://127.0.0.1:8016/v1/chat/completions",
+      "toolCalling": true,
+      "vision": false,
+      "thinking": true,
+      "supportsReasoningEffort": ["low", "medium", "high", "xhigh"],
+      "reasoningEffortFormat": "chat-completions",
+      "maxInputTokens": 28672,
+      "maxOutputTokens": 4096,
+      "modelOptions": {"temperature": 0.2, "reasoning_effort": "low"}
+    }
+  ]
+}
